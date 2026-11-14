@@ -23,7 +23,6 @@ lua/spuxy/
   colorschemes/   — tokyonight (active)
   ai/             — copilot, copilotchat
   snippets/       — custom luasnip snippets
-  archive/        — disabled plugins kept for reference
 ```
 
 ---
@@ -45,8 +44,7 @@ system-level prerequisites must be bootstrapped by Ansible (or manually).
 | rg | Ripgrep — telescope, grug-far, live grep | `ripgrep` | `ripgrep` |
 | fd | Find alternative — telescope file finder | `fd` | `fd-find` |
 | fzf | Fuzzy finder — nvim-bqf dependency | `fzf` | `fzf` |
-| node | Node.js — Mason, copilot, markdown-preview | `node` | `nodejs` |
-| yarn | JS package manager — markdown-preview build | `yarn` | `yarn` |
+| node | Node.js — Mason, copilot | `node` | `nodejs` |
 | trash | Trash CLI — neo-tree delete-to-trash | `trash` | `trash-cli` |
 | make | Build tool — telescope-fzf-native, luasnip jsregexp | `make` | `make` |
 | gcc | C compiler — treesitter parser compilation | `gcc` | `gcc` |
@@ -329,34 +327,6 @@ Prefix any object with `[` or `]` to jump to the previous/next occurrence:
 
 ---
 
-## mini.indentscope — Scope-aware indent highlighting
-
-Complements `snacks.indent` — they serve different purposes:
-
-| | snacks.indent | mini.indentscope |
-|---|---|---|
-| What | Static guide lines for **every** indent level | Highlighted line for **current scope only** |
-| When | Always visible | Follows cursor |
-
-### How it works
-
-- Draws a distinct `│` line along the scope your cursor is currently inside
-- `try_as_border = true` — scope includes the surrounding delimiter lines (e.g. `function`/`end`)
-- Auto-disabled in special buffers (lazy, mason, neo-tree, Trouble, etc.)
-- Animation is disabled for instant rendering (snacks already provides the ambient guide lines)
-
-### Keymaps (built-in)
-
-| Key | Action |
-|-----|--------|
-| `[i` | Jump to **top** of current scope |
-| `]i` | Jump to **bottom** of current scope |
-| `ii`/`ai` | Text object — inside/around current indent scope |
-
-> `vii` selects everything inside the current block. `dai` deletes it including the border lines.
-
----
-
 ## mini.move — Move lines and selections
 
 Moves the current line (normal mode) or visual selection in any direction without cut/paste.
@@ -417,8 +387,7 @@ Active in all normal file buffers automatically on open. No keymaps needed.
 
 ## Markdown rendering — render-markdown.nvim (active)
 
-`markdown.lua` is the active renderer. `markview.nvim` (`markview.lua`) is kept as an archived
-alternative but commented out in `init.lua`.
+`markdown.lua` is the active renderer.
 
 ### Why render-markdown was previously disabled (and how it was fixed)
 
@@ -453,19 +422,6 @@ has the bug.
 ## Neovim 0.11 compatibility shims
 
 These patches live in plugin configs to bridge API removals in Neovim 0.11+:
-
-### yaml-companion.nvim — `yamlcompanion.lua`
-`client.workspace_did_change_configuration` was removed in Neovim 0.11. yaml-companion calls it
-in its `on_attach` to update the active schema. Fixed by shimming it back via `lspconfig.on_attach`:
-```lua
-on_attach = function(client, _bufnr)
-  if not client.workspace_did_change_configuration then
-    client.workspace_did_change_configuration = function(settings)
-      client:notify("workspace/didChangeConfiguration", { settings = settings or {} })
-    end
-  end
-end
-```
 
 ### nvim-lint — `linters/nvim-lint.lua`
 Neovim 0.11 rejects diagnostics with `end_lnum = -1` / `end_col = -1` (linters that don't
