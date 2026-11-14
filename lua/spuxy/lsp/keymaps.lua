@@ -47,7 +47,7 @@ function M.setup(bufnr)
 
   -- Go-specific keymaps (only when gopls is attached)
   Snacks.keymap.set("n", "<leader>lgfs", "<cmd>GoFillStruct<cr>", { lsp = { name = "gopls" }, desc = "Fill Struct" })
-  Snacks.keymap.set("n", "<leader>lgfe", "<cmd>GoFillErr<cr>",    { lsp = { name = "gopls" }, desc = "Fill Errors" })
+  Snacks.keymap.set("n", "<leader>lgfe", "<cmd>GoIfErr<cr>",     { lsp = { name = "gopls" }, desc = "Fill if err" })
 end
 
 return M

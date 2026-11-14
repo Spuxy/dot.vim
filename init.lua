@@ -95,7 +95,6 @@ spec("spuxy.debug.python.settings")
 -- Languages
 spec("spuxy.lsp.go.go-nvim")
 spec("spuxy.lsp.go.godoc")
-spec("spuxy.lsp.go.gopher")
 spec("spuxy.lsp.c.clangd-nvim")
 
 -- Kubernetes / Infrastructure
