@@ -1,6 +1,7 @@
 local icons = require("spuxy.core.icons")
 local M = {
   "rcarriga/nvim-dap-ui",
+  lazy = true,
   dependencies = {
     "mfussenegger/nvim-dap",
     "nvim-neotest/nvim-nio"
@@ -104,8 +105,6 @@ local M = {
     dap.listeners.before.event_exited.dapui_config = function()
       dapui.close()
     end
-
-    require("spuxy.debug.keymaps")
   end
 }
 

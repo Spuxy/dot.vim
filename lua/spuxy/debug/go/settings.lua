@@ -3,6 +3,7 @@
 local M = {
   -- Adapter for Go
   "leoluz/nvim-dap-go",
+  lazy = true,
 }
 function M.config()
   require("dap-go").setup({

@@ -3,7 +3,6 @@
 -- second -> add that with prefix vim.opt.{option}
 local options = {
   backup = false, -- creates a backup file
-  clipboard = "unnamedplus", -- allows neovim to access the system clipboard
   cmdheight = 1, -- more space in the neovim command line for displaying messages
   completeopt = { "menuone", "noselect" }, -- mostly just for cmp
   conceallevel = 0, -- so that `` is visible in markdown files
@@ -21,7 +20,7 @@ local options = {
   splitright = true, -- force all vertical splits to go to the right of current window
   swapfile = false, -- creates a swapfile
   termguicolors = true, -- set term gui colors (most terminals support this)
-  timeoutlen = 1000, -- time to wait for a mapped sequence to complete (in milliseconds)
+  timeoutlen = 400, -- time to wait for a mapped sequence to complete (which-key popup delay)
   ttimeoutlen = 0, -- instant escape from insert mode / key code sequences
   undofile = true, -- enable persistent undo
   undolevels = 1000, -- maximum number of undo changes
@@ -83,7 +82,20 @@ end
 vim.opt.listchars = { tab = "» ", trail = "·", extends = "›", precedes = "‹", nbsp = "␣" }
 
 vim.cmd("set whichwrap+=<,>,[,],h,l")
-vim.cmd([[set iskeyword+=-]]) -- treats the word with dash as a word -> test-test is one word
+-- clipboard provider detection is slow (spawns xclip/wl-copy checks); defer it past startup
+vim.schedule(function()
+  vim.opt.clipboard = "unnamedplus"
+end)
+
+-- treat dash-separated-words as one word only where that's the convention
+-- (globally it breaks `w`/`*` on expressions like `a-b` in code)
+vim.api.nvim_create_autocmd("FileType", {
+  group = vim.api.nvim_create_augroup("spuxy_dash_keyword", { clear = true }),
+  pattern = { "yaml", "css", "scss", "html", "sh", "bash", "zsh", "markdown", "dockerfile", "make", "helm" },
+  callback = function()
+    vim.opt_local.iskeyword:append("-")
+  end,
+})
 
 vim.g.netrw_banner = 0
 vim.g.netrw_mouse = 2

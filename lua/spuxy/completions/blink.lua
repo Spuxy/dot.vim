@@ -3,7 +3,7 @@ local M = {
   event = "InsertEnter",
   dependencies = {
     { "L3MON4D3/LuaSnip" }, -- used via snippets.preset = 'luasnip'
-    { "giuxtaposition/blink-cmp-copilot" },
+    { "fang2hou/blink-copilot" },
   },
   version = "v1.*",
   opts = {
@@ -71,7 +71,7 @@ local M = {
         },
         copilot = {
           name = "copilot",
-          module = "blink-cmp-copilot",
+          module = "blink-copilot",
           score_offset = 100,
           async = true,
         },

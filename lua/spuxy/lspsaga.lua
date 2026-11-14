@@ -1,5 +1,6 @@
 local M = {
   "nvimdev/lspsaga.nvim",
+  event = "LspAttach", -- only needed once a language server is attached
   opts = {
     symbols_in_winbar = { enable = true },
     finder = {

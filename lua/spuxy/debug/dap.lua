@@ -1,5 +1,9 @@
 local M = {
   "mfussenegger/nvim-dap",
+  lazy = true, -- loaded on first require("dap") from the keymaps below
+  init = function()
+    require("spuxy.debug.keymaps")
+  end,
   config = function()
     local dap = require("dap")
 
@@ -46,6 +50,15 @@ local M = {
         },
       }
     end
+
+    -- companions are lazy and only make sense together with dap
+    require("lazy").load({
+      plugins = { "nvim-dap-ui", "nvim-dap-virtual-text", "mason-nvim-dap.nvim", "nvim-dap-go", "telescope-dap.nvim" },
+    })
+    require("mason-nvim-dap").setup({
+      automatic_installation = true,
+      ensure_installed = require("spuxy.defaults.tools").debuggers,
+    })
   end,
 }
 

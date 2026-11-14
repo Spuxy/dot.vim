@@ -24,7 +24,7 @@ require("lazy").setup({
   spec = LAZY_PLUGIN_SPEC,
   install = {
      colorscheme = { "default", "darkplus", "tokyonight", "habamax" },
-     missing = false
+     missing = true -- fresh clone / new machine installs plugins automatically
     },
   ui = {
     border = "rounded",

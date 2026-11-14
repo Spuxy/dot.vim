@@ -18,6 +18,9 @@ local M = {
   opts = {
     auto_restore = false, -- never auto-restore; use SessionSearch from alpha or <leader>mSs
     suppressed_dirs = { "~/", "~/Projects", "~/Programming", "~/Working", "~/Downloads", "/" },
+    -- don't register the telescope extension at startup (would load telescope eagerly);
+    -- the picker is still detected when <leader>mSs is used
+    session_lens = { load_on_setup = false },
   },
 }
 

@@ -1,4 +1,3 @@
-local keys = require("spuxy.defaults.mappings.telescope")
 local icons = require("spuxy.core.icons")
 
 local M = {
@@ -7,10 +6,23 @@ local M = {
   dependencies = {
     "nvim-lua/plenary.nvim",
     { "nvim-telescope/telescope-fzf-native.nvim", build = "make", lazy = true },
-    { "ahmedkhalf/project.nvim" },
+    "ahmedkhalf/project.nvim",
   },
+  cmd = "Telescope",
   keys = {
     { "<leader>y", "<cmd>Telescope projects<cr>", desc = "Projects" },
+    { "<leader>sb", "<cmd>Telescope git_branches<cr>", desc = "Checkout branch" },
+    { "<leader>sf", "<cmd>Telescope find_files<cr>", desc = "Find File" },
+    { "<leader>sH", "<cmd>Telescope highlights<cr>", desc = "Find highlight groups" },
+    { "<leader>st", "<cmd>Telescope live_grep<cr>", desc = "Text" },
+    { "<leader>sh", "<cmd>Telescope help_tags<cr>", desc = "Find Help" },
+    { "<leader>sM", "<cmd>Telescope man_pages<cr>", desc = "Man Pages" },
+    { "<leader>sR", "<cmd>Telescope registers<cr>", desc = "Registers" },
+    { "<leader>sk", "<cmd>Telescope keymaps<cr>", desc = "Keymaps" },
+    { "<leader>sC", "<cmd>Telescope commands<cr>", desc = "Commands" },
+    { "<leader>sr", "<cmd>Telescope oldfiles<cr>", desc = "Open Recent File" },
+    { "<leader>sl", "<cmd>Telescope resume<cr>", desc = "Resume last search" },
+    { "<leader>sZ", "<cmd>Telescope colorscheme<cr>", desc = "Colorscheme" },
     { "<leader>[", "<cmd>CustomFinder<CR>", "lll" },
     {
       "<leader>]",
@@ -25,7 +37,9 @@ local M = {
       "lpl",
     },
   },
-  opts = {
+  opts = function()
+    local keys = require("spuxy.defaults.mappings.telescope")
+    return {
     ---@usage disable telescope completely [not recommended]
     active = true,
     on_config_done = nil,
@@ -95,25 +109,32 @@ local M = {
         case_mode = "smart_case", -- or "ignore_case" or "respect_case"
       },
     },
-  },
+  }
+  end,
 }
 
 M.config = function(_, opts)
   require("telescope").setup(opts)
   require("telescope").load_extension("fzf")
   require("telescope").load_extension("projects")
-
-  require("project_nvim").setup({
-    manual_mode = false,
-    detection_methods = { "pattern" },
-    patterns = { ".git", "_darcs", ".hg", ".bzr", ".svn", "Makefile", "package.json", "pom.xml" },
-    ignore_lsp = {},
-    exclude_dirs = {},
-    show_hidden = false,
-    silent_chdir = true,
-    scope_chdir = "global",
-  })
-  keys.whichkey()
 end
 
-return M
+-- project.nvim: auto-cd to project root; loaded independently of telescope
+local project = {
+  "ahmedkhalf/project.nvim",
+  event = "VeryLazy",
+  config = function()
+    require("project_nvim").setup({
+      manual_mode = false,
+      detection_methods = { "pattern" },
+      patterns = { ".git", "_darcs", ".hg", ".bzr", ".svn", "Makefile", "package.json", "pom.xml" },
+      ignore_lsp = {},
+      exclude_dirs = {},
+      show_hidden = false,
+      silent_chdir = true,
+      scope_chdir = "global",
+    })
+  end,
+}
+
+return { M, project }

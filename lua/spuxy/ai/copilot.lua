@@ -3,8 +3,10 @@ local M = {
   cmd = "Copilot",
   event = "InsertEnter",
   opts = {
-    suggestion = { enabled = false }, -- handled by blink-cmp-copilot
-    panel = { enabled = false },      -- handled by blink-cmp-copilot
+    -- completions go through blink-copilot; auto_trigger only tells copilot-lualine
+    -- the suggestion engine is "awake" (otherwise it shows the sleep icon)
+    suggestion = { enabled = false, auto_trigger = true },
+    panel = { enabled = false },
     filetypes = {
       markdown = true,
       yaml = true,

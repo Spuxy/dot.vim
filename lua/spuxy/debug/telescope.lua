@@ -1,6 +1,7 @@
 local M = {
   -- Adapter for Go
   "nvim-telescope/telescope-dap.nvim",
+  lazy = true,
 }
 
 function M.config()

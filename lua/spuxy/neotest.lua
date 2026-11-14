@@ -1,10 +1,14 @@
 local M = {
   "nvim-neotest/neotest",
+  keys = {
+    { "<leader>tt", function() require("neotest").run.run() end, desc = "Test Nearest" },
+    { "<leader>tf", function() require("neotest").run.run(vim.fn.expand("%")) end, desc = "Test File" },
+    { "<leader>td", function() require("neotest").run.run({ strategy = "dap" }) end, desc = "Debug Test" },
+    { "<leader>ts", function() require("neotest").run.stop() end, desc = "Test Stop" },
+    { "<leader>ta", function() require("neotest").run.attach() end, desc = "Attach Test" },
+  },
   dependencies = {
     "nvim-treesitter/nvim-treesitter",
-    -- general tests
-    "vim-test/vim-test",
-    "nvim-neotest/neotest-vim-test",
     -- language specific tests
     "nvim-neotest/neotest-python",
     "rouge8/neotest-rust",
@@ -12,18 +16,10 @@ local M = {
     "fredrikaverpil/neotest-golang",
     "nvim-neotest/nvim-nio",
     "nvim-lua/plenary.nvim",
-    "nvim-treesitter/nvim-treesitter"
   },
 }
 
 function M.config()
-  local map = vim.keymap.set
-  map("n", "<leader>tt", "<cmd>lua require'neotest'.run.run()<cr>",                     { desc = "Test Nearest" })
-  map("n", "<leader>tf", "<cmd>lua require('neotest').run.run(vim.fn.expand('%'))<cr>", { desc = "Test File" })
-  map("n", "<leader>td", "<cmd>lua require('neotest').run.run({strategy = 'dap'})<cr>", { desc = "Debug Test" })
-  map("n", "<leader>ts", "<cmd>lua require('neotest').run.stop()<cr>",                  { desc = "Test Stop" })
-  map("n", "<leader>ta", "<cmd>lua require('neotest').run.attach()<cr>",                { desc = "Attach Test" })
-
   ---@diagnostic disable: missing-fields
   ---require "neotest-zig",
   require("neotest").setup {
@@ -38,9 +34,6 @@ function M.config()
     adapters = {
       require "neotest-python" {
         dap = { justMyCode = false },
-      },
-      require "neotest-vim-test" {
-        ignore_file_types = { "python", "vim", "lua", "javascript", "typescript" },
       },
       require("neotest-bash"),
       require("neotest-rust"),

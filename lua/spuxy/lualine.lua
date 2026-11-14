@@ -258,6 +258,10 @@ local M = {
 
     ins_right({
       "copilot",
+      -- only once copilot.lua is loaded (InsertEnter); otherwise this would load it at startup
+      cond = function()
+        return package.loaded["copilot"] ~= nil
+      end,
       show_colors = true,
       padding = { left = 1, right = 0 },
     })
