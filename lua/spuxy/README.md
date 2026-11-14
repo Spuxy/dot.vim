@@ -1,12 +1,28 @@
 # spuxy — Neovim Config Notes
 
+See also: [CHANGELOG](../../CHANGELOG.md) (what changed) ·
+[DECISION_PLUGINS](../../DECISION_PLUGINS.md) (why, plus proposed plugins).
+
+## Current state (2026-11-15)
+
+- **Neovim 0.12+**, lazy.nvim, 83 plugins; **21 load at startup**, the rest lazy-load
+  (policy: ADR-002 in DECISION_PLUGINS). Config startup cost ~45 ms.
+- Plugin versions are pinned by the tracked `lazy-lock.json` (ADR-001). After
+  `git pull`, run `:Lazy restore` to match it exactly. A fresh clone installs
+  everything on first start.
+- Core stack: blink.cmp + blink-copilot · native `vim.lsp.config` + mason ·
+  conform + nvim-lint · nvim-treesitter `main` · telescope · snacks (dashboard,
+  notifier, terminal, indent, statuscolumn, toggles) · neo-tree + oil · gitsigns +
+  neogit + fugitive · nvim-dap + neotest · go.nvim · tokyonight.
+- Startup check: `nvim --headless "+lua vim.defer_fn(function() local s=require('lazy').stats() print(s.loaded..'/'..s.count) vim.cmd('qa!') end, 1500)"`
+
 ## Architecture
 
 - **Namespace:** `lua/spuxy/`
 - **Plugin manager:** lazy.nvim
 - **Entry point:** `init.lua` — calls `spec()` for every plugin, then `require("spuxy.lazy")`
-- **`spec(item)`** is a global helper (defined in `core/launch.lua`) that appends `{ import = item }` to `LAZY_PLUGIN_SPEC`, which lazy.nvim reads in `lazy.lua`
-- **Neovim version required:** 0.11+ (uses `vim.lsp.config()` / `vim.lsp.enable()` new API)
+- **`spec(item)`** comes from `core/launch.lua` (`local spec = require("spuxy.core.launch").spec`) and appends `{ import = item }` to the module's `specs` list, which lazy.nvim reads in `lazy.lua`. There are no globals.
+- **Neovim version required:** 0.12+ (native `vim.lsp.config()`/`enable()`, `vim.treesitter.foldexpr()`, `foldtext = ""`, `winborder`)
 
 ### Directory layout
 
@@ -39,7 +55,7 @@ system-level prerequisites must be bootstrapped by Ansible (or manually).
 
 | tool | description | brew | apt |
 |------|-------------|------|-----|
-| neovim | Editor, version 0.11+ required | `neovim` | `neovim` |
+| neovim | Editor, version 0.12+ required | `neovim` | `neovim` |
 | git | Version control | `git` | `git` |
 | rg | Ripgrep — telescope, grug-far, live grep | `ripgrep` | `ripgrep` |
 | fd | Find alternative — telescope file finder | `fd` | `fd-find` |
