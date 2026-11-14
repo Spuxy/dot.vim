@@ -1,9 +1,9 @@
 local defaults = require("spuxy.defaults.tools")
 
 local M = {
-	"williamboman/mason-lspconfig.nvim",
+	"mason-org/mason-lspconfig.nvim",
 	dependencies = {
-		"williamboman/mason.nvim",
+		"mason-org/mason.nvim",
 		"WhoIsSethDaniel/mason-tool-installer.nvim"
 	},
   config = function ()

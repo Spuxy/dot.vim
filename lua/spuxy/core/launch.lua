@@ -1,5 +1,8 @@
-LAZY_PLUGIN_SPEC = {}
+-- Collects plugin spec modules imported from init.lua (no globals).
+local M = { specs = {} }
 
-function spec(item)
-  table.insert(LAZY_PLUGIN_SPEC, { import = item })
+function M.spec(item)
+  table.insert(M.specs, { import = item })
 end
+
+return M

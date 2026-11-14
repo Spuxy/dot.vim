@@ -1,5 +1,5 @@
 local M = {
-  "williamboman/mason.nvim",
+  "mason-org/mason.nvim",
   cmd = { "Mason", "MasonInstall", "MasonUninstall", "MasonUninstallAll", "MasonLog" },
   build = function()
     pcall(function()

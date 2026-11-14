@@ -21,7 +21,7 @@ vim.g.mapleader = " "
 vim.keymap.set("n", "<leader>ml", "<cmd>Lazy<cr>")
 
 require("lazy").setup({
-  spec = LAZY_PLUGIN_SPEC,
+  spec = require("spuxy.core.launch").specs,
   install = {
      colorscheme = { "default", "darkplus", "tokyonight", "habamax" },
      missing = true -- fresh clone / new machine installs plugins automatically

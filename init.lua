@@ -1,5 +1,5 @@
 require("spuxy.core.keymaps")
-require("spuxy.core.launch")
+local spec = require("spuxy.core.launch").spec
 require("spuxy.core.options")
 require("spuxy.core.autocmds")
 
