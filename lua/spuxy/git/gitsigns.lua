@@ -1,39 +1,20 @@
+local icons = require "spuxy.core.icons"
 local M = {
   "lewis6991/gitsigns.nvim",
   event = "BufEnter",
   cmd = "Gitsigns",
-}
-
-M.config = function()
-  local icons = require "spuxy.core.icons"
-
-  local wk = require "which-key"
-  wk.add {
-    { "<leader>gj", "<cmd>lua require 'gitsigns'.next_hunk({navigation_message = false})<cr>", desc = "Next Hunk" },
-    { "<leader>gk", "<cmd>lua require 'gitsigns'.prev_hunk({navigation_message = false})<cr>", desc = "Prev Hunk" },
-    { "<leader>gp", "<cmd>lua require 'gitsigns'.preview_hunk()<cr>", desc = "Preview Hunk" },
-    { "<leader>gr", "<cmd>lua require 'gitsigns'.reset_hunk()<cr>", desc = "Reset Hunk" },
-    { "<leader>gl", "<cmd>lua require 'gitsigns'.blame_line()<cr>", desc = "Blame" },
-    { "<leader>gL", "<cmd>lua require 'gitsigns'.blame()<cr>", desc = "Blame Panel" },
-    { "<leader>gR", "<cmd>lua require 'gitsigns'.reset_buffer()<cr>", desc = "Reset Buffer" },
-    { "<leader>gs", "<cmd>lua require 'gitsigns'.stage_hunk()<cr>", desc = "Stage Hunk" },
-    { "<leader>gu", "<cmd>lua require 'gitsigns'.undo_stage_hunk()<cr>", desc = "Undo Stage Hunk" },
-    { "<leader>gd", "<cmd>Gitsigns diffthis HEAD<cr>", desc = "Git Diff" },
-    { "<leader>go", "<cmd>Telescope git_status<cr>", desc = "Open changed file" },
-    { "<leader>gb", "<cmd>Telescope git_branches<cr>", desc = "Checkout branch" },
-    { "<leader>gc", "<cmd>Telescope git_commits<cr>", desc = "Checkout commit" },
-    { "<leader>gC", "<cmd>Telescope git_bcommits<cr>", desc = "Checkout commit(for current file)" },
-    { "<leader>tb", "<cmd>Gitsigns toggle_current_line_blame<cr>", desc = "Toggle Inline Blame" },
-  }
-
-  require("gitsigns").setup {
+  opts = {
     signs = {
-      add = { text = icons.ui.BoldLineMiddle },
-      change = { text = icons.ui.BoldLineDashedMiddle },
-      delete = { text = icons.ui.TriangleShortArrowRight },
-      topdelete = { text = icons.ui.TriangleShortArrowRight },
-      changedelete = { text = icons.ui.BoldLineMiddle },
+      add          = { text = icons.ui.BoldLineLeft },
+      change       = { text = icons.ui.BoldLineLeft },
+      delete       = { text = icons.ui.Triangle },
+      topdelete    = { text = icons.ui.Triangle },
+      changedelete = { text = icons.ui.BoldLineLeft },
     },
+    signcolumn = true,
+    numhl = false,
+    linehl = false,
+    word_diff = false,
     watch_gitdir = {
       interval = 1000,
       follow_files = true,
@@ -42,13 +23,12 @@ M.config = function()
     current_line_blame = false,
     current_line_blame_opts = {
       virt_text = true,
-      virt_text_pos = 'eol', -- 'eol' | 'overlay' | 'right_align'
+      virt_text_pos = "eol",
       delay = 1000,
       ignore_whitespace = false,
-      virt_text_priority = 100,
-      use_focus = true,
     },
     current_line_blame_formatter = "<author>, <author_time:%Y-%m-%d> - <summary>",
+    sign_priority = 6,
     update_debounce = 200,
     max_file_length = 40000,
     preview_config = {
@@ -59,6 +39,11 @@ M.config = function()
       col = 1,
     },
   }
+}
+
+M.config = function(_, opts)
+  require("gitsigns").setup(opts)
+  require("spuxy.git.keymaps")
 end
 
 return M

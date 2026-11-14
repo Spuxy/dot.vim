@@ -1,85 +1,48 @@
+-- Smart split navigation + resizing with WezTerm pane passthrough
+--    github.com/mrjones2014/smart-splits.nvim
+--
+-- <C-h/j/k/l>        — move cursor between Neovim splits OR WezTerm panes seamlessly
+-- <A-h/j/k/l>        — resize the current split directionally
+-- <leader>w<H/J/K/L> — swap the current buffer with an adjacent split
+--
+-- WezTerm setup (one-time, in your wezterm.lua):
+--   local smart_splits = wezterm.plugin.require("https://github.com/mrjones2014/smart-splits.nvim")
+--   smart_splits.apply_to_config(config)
+
 local M = {
   "mrjones2014/smart-splits.nvim",
-  keys = {
-    {
-      "<C-S-h>",
-      function()
-        require("smart-splits").resize_left()
-      end,
-      desc = "Resize to left",
-      mode = "n",
-    },
-    {
-      "<C-S-l>",
-      function()
-        require("smart-splits").resize_right()
-      end,
-      desc = "Resize to right",
-      mode = "n",
-    },
-    {
-      "<C-S-k>",
-      function()
-        require("smart-splits").resize_up()
-      end,
-      desc = "Resize to up ",
-      mode = "n",
-    },
-    {
-      "<C-S-j>",
-      function()
-        require("smart-splits").resize_down()
-      end,
-      desc = "Resize to down",
-      mode = "n",
-    },
-
-    {
-      "<leader>bmj",
-      function()
-        require("smart-splits").swap_buf_down()
-      end,
-      desc = "Swap to down",
-      mode = "n",
-    },
-    {
-      "<leader>bmk",
-      function()
-        require("smart-splits").swap_buf_up()
-      end,
-      desc = "Swap to up",
-      mode = "n",
-    },
-    {
-      "<leader>bmh",
-      function()
-        require("smart-splits").swap_buf_left()
-      end,
-      desc = "Swap to up left",
-      mode = "n",
-    },
-    {
-      "<leader>bml",
-      function()
-        require("smart-splits").swap_buf_right()
-      end,
-      desc = "Swap to right",
-      mode = "n",
-    },
+  opts = {
+    -- How many lines/columns to resize by per keypress
+    default_amount = 3,
+    -- Stop at edges rather than wrapping to the other side
+    at_edge = "stop",
+    -- WezTerm integration (enable after adding smart-splits plugin to wezterm.lua):
+    --   local smart_splits = wezterm.plugin.require("https://github.com/mrjones2014/smart-splits.nvim")
+    --   smart_splits.apply_to_config(config)
+    -- multiplexer_integration = "wezterm",
+    -- Don't interfere with these buffer types when resizing
+    ignored_buftypes = { "nofile", "quickfix", "prompt" },
+    ignored_filetypes = { "neo-tree" },
   },
-  config = function()
-    vim.keymap.set("n", "<A-j>", "<Cmd>echo \"Alt-j pressed\"<CR>", { noremap = true, silent = true })
-    vim.keymap.set("n", "<A-h>", require("smart-splits").resize_left)
-    vim.keymap.set("n", "<A-j>", require("smart-splits").resize_down)
-    vim.keymap.set("n", "<A-k>", require("smart-splits").resize_up)
-    vim.keymap.set("n", "<A-l>", require("smart-splits").resize_right)
+  keys = {
+    -- Move cursor (replaces plain <C-w>hjkl — also works across WezTerm panes + terminal mode)
+    { "<C-h>", function() require("smart-splits").move_cursor_left()  end, mode = { "n", "t" }, desc = "Move to left split" },
+    { "<C-j>", function() require("smart-splits").move_cursor_down()  end, mode = { "n", "t" }, desc = "Move to lower split" },
+    { "<C-k>", function() require("smart-splits").move_cursor_up()    end, mode = { "n", "t" }, desc = "Move to upper split" },
+    { "<C-l>", function() require("smart-splits").move_cursor_right() end, mode = { "n", "t" }, desc = "Move to right split" },
 
-    vim.keymap.set("n", "<S-C-h>", require("smart-splits").swap_buf_left)
-    vim.keymap.set("n", "<leader><leader>j", require("smart-splits").swap_buf_down)
-    vim.keymap.set("n", "<leader><leader>k", require("smart-splits").swap_buf_up)
-    vim.keymap.set("n", "<leader><leader>l", require("smart-splits").swap_buf_right)
-  end,
-  lazy = true,
+    -- Resize splits directionally
+    { "<A-h>", function() require("smart-splits").resize_left()  end, desc = "Resize left" },
+    { "<A-j>", function() require("smart-splits").resize_down()  end, desc = "Resize down" },
+    { "<A-k>", function() require("smart-splits").resize_up()    end, desc = "Resize up" },
+    { "<A-l>", function() require("smart-splits").resize_right() end, desc = "Resize right" },
+
+    -- Swap buffers between splits (keeps cursor in original window)
+    { "<leader>wH", function() require("smart-splits").swap_buf_left()  end, desc = "Swap left" },
+    { "<leader>wJ", function() require("smart-splits").swap_buf_down()  end, desc = "Swap down" },
+    { "<leader>wK", function() require("smart-splits").swap_buf_up()    end, desc = "Swap up" },
+    { "<leader>wL", function() require("smart-splits").swap_buf_right() end, desc = "Swap right" },
+  },
 }
 
 return M

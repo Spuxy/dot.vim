@@ -6,16 +6,9 @@ local M = {
     "nvim-lua/plenary.nvim",         -- required
     "sindrets/diffview.nvim",        -- optional - Diff integration
 
-    -- Only one of these is needed.
-    "nvim-telescope/telescope.nvim", -- optional
-    "ibhagwan/fzf-lua",              -- optional
-    "nvim-mini/mini.pick",           -- optional
-    "folke/snacks.nvim",             -- optional
+    "nvim-telescope/telescope.nvim", -- picker
   },
   cmd = "Neogit",
-  keys = {
-    { "<leader>gg", "<cmd>Neogit<CR>", desc = "Neogit" },
-  },
   opts = {
     auto_refresh = true,
     disable_builtin_notifications = false,

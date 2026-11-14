@@ -19,36 +19,38 @@ keymap("v", "<", "<gv")
 keymap("v", ">", ">gv")
 
 -- paste over currently selected text without yanking it
-keymap("v", "p", '"_dp')
-keymap("v", "P", '"_dP')
+keymap("v", "p", "\"_dp")
+keymap("v", "P", "\"_dP")
 
--- Better window navigation
-keymap("n", "<C-h>", "<C-w>h", opts)
-keymap("n", "<C-j>", "<C-w>j", opts)
-keymap("n", "<C-k>", "<C-w>k", opts)
-keymap("n", "<C-l>", "<C-w>l", opts)
+-- Window navigation — superseded by smart-splits.nvim (see lua/spuxy/smart-splits.lua)
+-- keymap("n", "<C-h>", "<C-w>h", opts)
+-- keymap("n", "<C-j>", "<C-w>j", opts)
+-- keymap("n", "<C-k>", "<C-w>k", opts)
+-- keymap("n", "<C-l>", "<C-w>l", opts)
 keymap("n", "<C-tab>", "<c-6>", opts)
 
--- Close current window
+-- Windows (<leader>w)
 keymap("n", "<leader>wc", "<cmd>close<cr>", { desc = "Close" })
-
--- Window rotate
-keymap("n", "<leader>wr", "<cmd>wincmd r<cr>", { desc = "rotate down/right" })
-keymap("n", "<leader>wR", "<cmd>wincmd R<cr>", { desc = "rotate up/left" })
-
--- Window moving
-keymap("n", "<leader>wH", "<cmd>wincmd H<cr>", { desc = "Move left" })
-keymap("n", "<leader>wJ", "<cmd>wincmd J<cr>", { desc = "Move down" })
-keymap("n", "<leader>wK", "<cmd>wincmd K<cr>", { desc = "Move up" })
-keymap("n", "<leader>wL", "<cmd>wincmd L<cr>", { desc = "Move right" })
-
--- Window resizing
 keymap("n", "<leader>wm", "<cmd>WindowsMaximize<cr>", { desc = "Maximize" })
-keymap("n", "<leader>w=", "<cmd>wincmd =<cr>", { desc = "Equalize size" })
-keymap("n", "<leader>wk", "<cmd>resize +5<cr>", { desc = "Up" })
-keymap("n", "<leader>wj", "<cmd>resize -5<cr>", { desc = "Down" })
-keymap("n", "<leader>wh", "<cmd>vertical resize +3<cr>", { desc = "Left" })
-keymap("n", "<leader>wl", "<cmd>vertical resize -3<cr>", { desc = "Right" })
+keymap("n", "<leader>w=", "<cmd>wincmd =<cr>", { desc = "Equalize" })
+keymap("n", "<leader>wv", "<cmd>vsplit<cr>", { desc = "Vertical split" })
+keymap("n", "<leader>wh", "<cmd>split<cr>", { desc = "Horizontal split" })
+
+-- Splits subgroup (<leader>ws) — rotate + resize
+keymap("n", "<leader>wsr", "<cmd>wincmd r<cr>", { desc = "Rotate down/right" })
+keymap("n", "<leader>wsR", "<cmd>wincmd R<cr>", { desc = "Rotate up/left" })
+keymap("n", "<leader>wsk", "<cmd>resize +5<cr>", { desc = "Resize up" })
+keymap("n", "<leader>wsj", "<cmd>resize -5<cr>", { desc = "Resize down" })
+keymap("n", "<leader>wsl", "<cmd>vertical resize +5<cr>", { desc = "Resize right" })
+keymap("n", "<leader>wsh", "<cmd>vertical resize -5<cr>", { desc = "Resize left" })
+-- Swap buffers between splits (smart-splits — see lua/spuxy/smart-splits.lua)
+-- <leader>wH / wJ / wK / wL
+
+-- Window moving — superseded by smart-splits swap_buf (see lua/spuxy/smart-splits.lua)
+-- keymap("n", "<leader>wH", "<cmd>wincmd H<cr>", { desc = "Move left" })
+-- keymap("n", "<leader>wJ", "<cmd>wincmd J<cr>", { desc = "Move down" })
+-- keymap("n", "<leader>wK", "<cmd>wincmd K<cr>", { desc = "Move up" })
+-- keymap("n", "<leader>wL", "<cmd>wincmd L<cr>", { desc = "Move right" })
 
 keymap("n", "<C-Up>", "<cmd>resize +5<cr>", { desc = "Up" })
 keymap("n", "<C-Down>", "<cmd>resize -5<cr>", { desc = "Down" })
@@ -76,49 +78,18 @@ end)
 -- save like your are used to
 keymap({ "i", "v", "n", "s" }, "<C-s>", "<cmd>w<cr><esc>", { desc = "Save file" })
 
--- new file
+-- Files (<leader>f)
 keymap("n", "<leader>fn", "<cmd>enew<cr>", { desc = "New file" })
+keymap("n", "<leader>fr", function() Snacks.rename.rename_file() end, { desc = "Rename file" })
+keymap("n", "<leader>fd", function() require("spuxy.core.functions").duplicate_file() end, { desc = "Duplicate file" })
+keymap("n", "<leader>fp", function()
+  local path = vim.fn.expand("%:p")
+  vim.fn.setreg("+", path)
+  vim.notify("Copied: " .. path, vim.log.levels.INFO)
+end, { desc = "Copy file path" })
 
--- search and replace is a pain with a German keyboard layout
-keymap({ "v", "n" }, "<leader>r", ":%s/", { desc = "Buffer search and replace" })
 
--- toggles
-keymap("n", "<leader>Tn", function()
-  vim.o.number = vim.o.number == false and true or false
-  vim.o.relativenumber = vim.o.relativenumber == false and true or false
-end, { desc = "Toggle relative number" })
-keymap("n", "<leader>Th", function()
-  utils.notify("Toggling hidden chars", vim.log.levels.INFO, "core.mappings")
-  vim.o.list = vim.o.list == false and true or false
-end, { desc = "Toggle hidden chars" })
-keymap("n", "<leader>Tl", function()
-  utils.notify("Toggling signcolumn", vim.log.levels.INFO, "core.mappings")
-  vim.o.signcolumn = vim.o.signcolumn == "yes" and "no" or "yes"
-end, { desc = "Toggle signcolumn" })
-keymap("n", "<leader>Tv", function()
-  utils.notify("Toggling virtualedit", vim.log.levels.INFO, "core.mappings")
-  vim.o.virtualedit = vim.o.virtualedit == "all" and "block" or "all"
-end, { desc = "Toggle virtualedit" })
-keymap("n", "<leader>Ts", function()
-  utils.notify("Toggling spell", vim.log.levels.INFO, "core.mappings")
-  vim.o.spell = vim.o.spell == false and true or false
-end, { desc = "Toggle spell" })
-keymap("n", "<leader>Tw", function()
-  utils.notify("Toggling wrap", vim.log.levels.INFO, "core.mappings")
-  vim.o.wrap = vim.o.wrap == false and true or false
-end, { desc = "Toggle wrap" })
-keymap("n", "<leader>Tc", function()
-  utils.notify("Toggling cursorline", vim.log.levels.INFO, "core.mappings")
-  vim.o.cursorline = vim.o.cursorline == false and true or false
-end, { desc = "Toggle cursorline" })
-keymap("n", "<leader>TO", "<cmd>lua require('spuxy.core.functions').toggle_colorcolumn()<cr>", { desc = "Toggle colorcolumn" })
-keymap(
-  "n",
-  "<leader>Tt",
-  "<cmd>lua require('spuxy.lsp.utils').toggle_virtual_text()<cr>",
-  { desc = "Toggle Virtualtext" }
-)
-keymap("n", "<leader>TS", "<cmd>windo set scb!<cr>", { desc = "Toggle Scrollbind" })
+-- toggles (Tn/Th/Tl/Tv/Ts/Tw/Tc/TO/Tt/Tb/TI/Td/Ti/TW → snacks.lua init)
 
 -- Spelling
 keymap("n", "<leader>zl", "<cmd>Telescope spell_suggest<cr>", { desc = "List corrections" })
@@ -128,17 +99,14 @@ keymap("n", "<leader>zk", "[s", { desc = "Previous error" })
 keymap("n", "<leader>za", "zg", { desc = "Add word" })
 
 -- Reload snippets folder
--- TODO make path system independent
-keymap("n", "<leader>ms", "<cmd>source ~/.config/nvim/snippets/*<cr>", { desc = "Reload snippets" })
+keymap("n", "<leader>mr", "<cmd>source " .. vim.fn.stdpath("config") .. "/snippets/*<cr>", { desc = "Reload snippets" })
 
 -- Quickfix
 keymap("n", "<leader>qj", "<cmd>cnext<cr>", { desc = "Next entry" })
 keymap("n", "<leader>qk", "<cmd>cprevious<cr>", { desc = "Previous entry" })
 keymap("n", "<leader>qq", "<cmd>lua require('spuxy.core.functions').toggle_qf()<cr>", { desc = "Toggle Quickfix" })
--- Search for 'FIXME', 'HACK', 'TODO', 'NOTE'
-keymap("n", "<leader>qt", function()
-  utils.search_todos()
-end, { desc = "List TODOs" })
+-- Search for 'FIXME', 'HACK', 'TODO', 'NOTE' via todo-comments + Trouble
+keymap("n", "<leader>qt", "<cmd>Trouble todo<cr>", { desc = "List TODOs" })
 
 -- centered search results
 keymap("n", "n", "nzz", opts)
@@ -147,10 +115,6 @@ keymap("n", "*", "*zz", opts)
 keymap("n", "#", "#zz", opts)
 keymap("n", "g*", "g*zz", opts)
 keymap("n", "g#", "g#zz", opts)
-
--- Stay in indent mode
-keymap("v", "<", "<gv", opts)
-keymap("v", ">", ">gv", opts)
 
 keymap("x", "p", [["_dP]])
 
@@ -166,7 +130,7 @@ keymap("n", "<RightMouse>", function()
 
   -- clicked buf
   local buf = vim.api.nvim_win_get_buf(vim.fn.getmousepos().winid)
-  local options = vim.bo[buf].ft == "NvimTree" and "nvimtree" or "default"
+  local options = vim.bo[buf].ft == "neo-tree" and "nvimtree" or "default"
 
   require("menu").open(options, { mouse = true })
 end, {})
@@ -175,14 +139,23 @@ end, {})
 keymap({ "n", "o", "x" }, "<s-h>", "^", opts)
 keymap({ "n", "o", "x" }, "<s-l>", "g_", opts)
 
--- tailwind bearable to work with
-keymap({ "n", "x" }, "j", "gj", opts)
-keymap({ "n", "x" }, "k", "gk", opts)
-keymap("n", "<leader>w", ":lua vim.wo.wrap = not vim.wo.wrap<CR>", opts)
-
 vim.api.nvim_set_keymap("t", "<C-;>", "<C-\\><C-n>", opts)
 
+-- Diagnostic navigation (error/warning severity)
+keymap("n", "[e", function()
+  vim.diagnostic.jump({ count = -1, severity = vim.diagnostic.severity.ERROR })
+end, { desc = "Previous error" })
+keymap("n", "]e", function()
+  vim.diagnostic.jump({ count = 1, severity = vim.diagnostic.severity.ERROR })
+end, { desc = "Next error" })
+keymap("n", "[w", function()
+  vim.diagnostic.jump({ count = -1, severity = vim.diagnostic.severity.WARN })
+end, { desc = "Previous warning" })
+keymap("n", "]w", function()
+  vim.diagnostic.jump({ count = 1, severity = vim.diagnostic.severity.WARN })
+end, { desc = "Next warning" })
 
+-- Add a commented line below/above (AstroNvim style, requires comment plugin)
+keymap("n", "gco", "o<esc>Vcx<esc><cmd>normal gcc<cr>fxa<bs>", { desc = "Add comment below" })
+keymap("n", "gcO", "O<esc>Vcx<esc><cmd>normal gcc<cr>fxa<bs>", { desc = "Add comment above" })
 
--- Simple tree
-keymap("n", "<leader>pv", vim.cmd.Ex, opts)

@@ -3,7 +3,7 @@ local M = {
   branch = "v3.x",
   dependencies = {
     "nvim-lua/plenary.nvim",
-    "nvim-tree/nvim-web-devicons", -- not strictly required, but recommended
+    "nvim-mini/mini.icons", -- provides icons via nvim-web-devicons mock
     "MunifTanjim/nui.nvim",
     -- "3rd/image.nvim",              -- Optional image support in preview window: See `# Preview Mode` for more information
   },
@@ -104,6 +104,24 @@ local M = {
     vim.fn.sign_define("DiagnosticSignWarn", { text = " ", texthl = "DiagnosticSignWarn" })
     vim.fn.sign_define("DiagnosticSignInfo", { text = " ", texthl = "DiagnosticSignInfo" })
     vim.fn.sign_define("DiagnosticSignHint", { text = "󰌵", texthl = "DiagnosticSignHint" })
+
+    -- Notify LSP clients when files are renamed/moved via neo-tree
+    local events = require("neo-tree.events")
+    opts.event_handlers = opts.event_handlers or {}
+    vim.list_extend(opts.event_handlers, {
+      {
+        event = events.FILE_RENAMED,
+        handler = function(args)
+          Snacks.rename.on_rename_file(args.source, args.destination)
+        end,
+      },
+      {
+        event = events.FILE_MOVED,
+        handler = function(args)
+          Snacks.rename.on_rename_file(args.source, args.destination)
+        end,
+      },
+    })
 
     require("neo-tree").setup(opts)
   end,

@@ -1,78 +1,74 @@
 require("spuxy.core.keymaps")
 require("spuxy.core.launch")
 require("spuxy.core.options")
+require("spuxy.core.autocmds")
 
 spec("spuxy.whichkey")
 
 -- AI
 spec("spuxy.ai.copilot")
-spec("spuxy.ai.tabnine")
 spec("spuxy.ai.copilotchat")
--- spec("spuxy.ai.chatgpt") i dont use it atm, i need openai token which requires my creditcard ^^
+
+-- UI
+spec("spuxy.mini.icon") -- mocks nvim-web-devicons API via package.preload
+-- noice removed: only used for cmdline popup cosmetics, all LSP/notify/signature
+-- features were already disabled in favour of snacks + blink.cmp
+
+-- Collections of Libs
+spec("spuxy.snacks")
 
 -- MISC
-spec("spuxy.alpha")
-spec("spuxy.devicons")
-spec("spuxy.mini-icon")
-spec("spuxy.barbecue")
-spec("spuxy.noice")
-spec("spuxy.notify")
 spec("spuxy.trouble")
-spec("spuxy.treesj")
+spec("spuxy.mini.splitjoin")
 spec("spuxy.auto-session")
 spec("spuxy.transparent")
 
+-- Markdown
 spec("spuxy.markdown")
 spec("spuxy.markdown-preview")
--- spec("spuxy.markview") It can be used as alternative to 'markdown'
 
 -- COLORSCHEMES
--- spec("spuxy.colorschemes.gruvbox-nvim")
--- spec("spuxy.colorschemes.gruvbox")
--- spec("spuxy.colorschemes.pywal-nvim")
--- spec("spuxy.colorschemes.pywal16-nvim")
--- spec("spuxy.colorschemes.flow")
--- spec("spuxy.colorschemes.miasma")
 spec("spuxy.colorschemes.tokyonight")
--- spec("spuxy.colorschemes.neopywal-nvim")
 
 -- MOVEMENTS
-spec("spuxy.autopairs") -- own keymaps
-spec("spuxy.comment") -- own keymaps
--- spec("spuxy.indentline")
-spec("spuxy.bufferline") -- own keymaps
+spec("spuxy.mini.pairs")
 spec("spuxy.telescope")
-spec("spuxy.surround") -- own keymaps
-spec("spuxy.window-picker") -- pickign window - own keymaps
-spec("spuxy.spectre")
-spec("spuxy.smart-splits") -- spliting and moving cursor and buffers
-spec("spuxy.ufo") -- spliting and moving cursor and buffers
-spec("spuxy.substitute") -- spliting and moving cursor and buffers
+spec("spuxy.mini.surround")   -- ys/ds/cs keymaps
+spec("spuxy.window-picker")
+spec("spuxy.flash")
+spec("spuxy.grug-far")
+spec("spuxy.mini.align")
+spec("spuxy.mini.indentscope")
+spec("spuxy.mini.move")
+spec("spuxy.mini.bracketed")
+spec("spuxy.mini.trailspace")
+spec("spuxy.mini.hipatterns")
+-- ufo removed: Neovim 0.12 has native vim.lsp.foldexpr() + vim.treesitter.foldexpr()
+spec("spuxy.smart-splits")
 
 -- FILESYSTEM
-spec("spuxy.neotree") -- own keymaps
+spec("spuxy.neotree")
+spec("spuxy.oil")
 spec("spuxy.lualine")
 
 -- Projects manipulation
-spec("spuxy.project")
 spec("spuxy.harpoon")
 
 -- COMPLETIONS
--- spec("spuxy.completions.blink") -- when i write, it pops menu to pick function + with tab it will complete func call with arguments and i change thm easily
--- spec("spuxy.completions.lazydev")
-spec("spuxy.completions.cmp") -- when i write, it pops menu to pick function + with tab it will complete func call with arguments and i change thm easily
+spec("spuxy.completions.blink")
+spec("spuxy.completions.lazydev")
 
--- LSP
-spec("spuxy.navic")
--- spec("spuxy.neodev") -- delet because of lazdyev
-spec("spuxy.lsp.lspconfig")
--- spec("spuxy.lsp.none-ls")
-spec("spuxy.lsp.mason")
-spec("spuxy.lsp.mason-lspconfig")
+-- TREESITTER
 spec("spuxy.treesitter")
 spec("spuxy.treesitter-textobjects")
-spec("spuxy.yamlcompanion")
--- spec("spuxy.navigator")
+spec("spuxy.treesitter-context")
+spec("spuxy.rainbow")
+
+-- LSP
+spec("spuxy.bufferline")
+spec("spuxy.lsp.lspconfig")
+spec("spuxy.lsp.mason")
+spec("spuxy.lsp.mason-lspconfig")
 spec("spuxy.symbol-usage")
 spec("spuxy.luasnip")
 spec("spuxy.conform")
@@ -80,41 +76,40 @@ spec("spuxy.conform")
 -- GIT
 spec("spuxy.git.gitsigns")
 spec("spuxy.git.neogit")
+spec("spuxy.git.fugitive")
 
 -- UI
 spec("spuxy.bqf")
--- spec("spuxy.menu")
+spec("spuxy.menu")
 spec("spuxy.lspsaga")
 spec("spuxy.todo-comments")
-spec("spuxy.lsp_signature")
-spec("spuxy.rainbow")
-spec("spuxy.dressing")
-spec("spuxy.overseer")
-
-spec("spuxy.illuminate")
 spec("spuxy.schemastore")
 
--- Debuging
+-- Debugging
 spec("spuxy.neotest")
 spec("spuxy.debug.dap")
 spec("spuxy.debug.ui")
 spec("spuxy.debug.telescope")
 spec("spuxy.debug.virtual-text")
 spec("spuxy.debug.mason")
-spec("spuxy.debug.go")
-spec("spuxy.debug.python")
+spec("spuxy.debug.go.settings")
+spec("spuxy.debug.python.settings")
 
 -- Languages
 spec("spuxy.lsp.go.go-nvim")
 spec("spuxy.lsp.go.godoc")
-
+spec("spuxy.lsp.go.gopher")
 spec("spuxy.lsp.c.clangd-nvim")
+
+-- Kubernetes / Infrastructure
+spec("spuxy.kustomize")
 
 -- LINTERS
 spec("spuxy.linters.nvim-lint")
 
--- TERM
-spec("spuxy.toggleterm")
+-- Notes
+spec("spuxy.obsidian")
+
 require("spuxy.lazy")
 
 require("spuxy.core.functions")
