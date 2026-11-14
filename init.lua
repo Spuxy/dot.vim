@@ -21,11 +21,9 @@ spec("spuxy.snacks")
 spec("spuxy.trouble")
 spec("spuxy.mini.splitjoin")
 spec("spuxy.auto-session")
-spec("spuxy.transparent")
 
 -- Markdown
 spec("spuxy.markdown")
-spec("spuxy.markdown-preview")
 
 -- COLORSCHEMES
 spec("spuxy.colorschemes.tokyonight")
@@ -38,7 +36,6 @@ spec("spuxy.window-picker")
 spec("spuxy.flash")
 spec("spuxy.grug-far")
 spec("spuxy.mini.align")
-spec("spuxy.mini.indentscope")
 spec("spuxy.mini.move")
 spec("spuxy.mini.bracketed")
 spec("spuxy.mini.trailspace")
