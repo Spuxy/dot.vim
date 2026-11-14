@@ -15,8 +15,8 @@ return {
     "lua_ls",
     "rust_analyzer",
     "clangd",
-    "ltex-ls-plus",
-    "puppet-editor-services"
+    "ltex_plus",
+    "puppet",
   },
 
   formatters = {

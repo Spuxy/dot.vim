@@ -37,14 +37,26 @@ local M = {
       all_linters
     )
 
+    -- Tools not provided by the Mason registry (installed via rustup etc.), and dedupe
+    local not_in_mason = { rustfmt = true }
+    local seen, tools = {}, {}
+    for _, tool in ipairs(all_tools) do
+      if not seen[tool] and not not_in_mason[tool] then
+        seen[tool] = true
+        table.insert(tools, tool)
+      end
+    end
+
     require("mason-tool-installer").setup({
-      ensure_installed = all_tools,
+      ensure_installed = tools,
       auto_update = false,
       run_on_start = true,
     })
 
     require("mason-lspconfig").setup({
       ensure_installed = defaults.lsp_servers,
+      -- snyk is installed as a CLI tool; don't auto-start its LSP (needs auth)
+      automatic_enable = { exclude = { "snyk_ls" } },
     })
   end
 }

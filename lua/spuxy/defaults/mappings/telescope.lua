@@ -3,25 +3,21 @@ local action_layout = require("telescope.actions.layout")
 
 M = {
     whichkey = {
-        ["<leader>sb"] = { "<cmd>Telescope git_branches<cr>", "Checkout branch" },
+        { "<leader>sb", "<cmd>Telescope git_branches<cr>", desc = "Checkout branch" },
+        { "<leader>sf", "<cmd>Telescope find_files<cr>", desc = "Find File" },
+        { "<leader>sH", "<cmd>Telescope highlights<cr>", desc = "Find highlight groups" },
+        { "<leader>st", "<cmd>Telescope live_grep<cr>", desc = "Text" },
+        { "<leader>sT", "<cmd>Telescope grep_string<cr>", desc = "Find (grep)" },
+        { "<leader>sh", "<cmd>Telescope help_tags<cr>", desc = "Find Help" },
+        { "<leader>sM", "<cmd>Telescope man_pages<cr>", desc = "Man Pages" },
+        { "<leader>sR", "<cmd>Telescope registers<cr>", desc = "Registers" },
+        { "<leader>sk", "<cmd>Telescope keymaps<cr>", desc = "Keymaps" },
+        { "<leader>sC", "<cmd>Telescope commands<cr>", desc = "Commands" },
+        { "<leader>sr", "<cmd>Telescope oldfiles<cr>", desc = "Open Recent File" },
+        { "<leader>sl", "<cmd>Telescope resume<cr>", desc = "Resume last search" },
+        { "<leader>sZ", "<cmd>Telescope colorscheme<cr>", desc = "Colorscheme" }, -- because of treesitter selection
 
-        ["<leader>sf"] = { "<cmd>Telescope find_files<cr>", "Find File" },
-        ["<leader>sH"] = { "<cmd>Telescope highlights<cr>", "Find highlight groups" },
-        ["<leader>st"] = { "<cmd>Telescope live_grep<cr>", "Text" },
-        ["<leader>sT"] = { "<cmd>Telescope grep_string<cr>", "Find (grep)" },
-
-        ["<leader>sh"] = { "<cmd>Telescope help_tags<cr>", "Find Help" },
-        ["<leader>sM"] = { "<cmd>Telescope man_pages<cr>", "Man Pages" },
-        ["<leader>sR"] = { "<cmd>Telescope registers<cr>", "Registers" },
-        ["<leader>sk"] = { "<cmd>Telescope keymaps<cr>", "Keymaps" },
-        ["<leader>sC"] = { "<cmd>Telescope commands<cr>", "Commands" },
-
-        ["<leader>sr"] = { "<cmd>Telescope oldfiles<cr>", "Open Recent File" },
-        ["<leader>sl"] = { "<cmd>Telescope resume<cr>", "Resume last search" },
-
-        ["<leader>sZ"] = { "<cmd>Telescope colorscheme<cr>", "Colorscheme" }, -- because of treesitter selection
-
-        ["<leader>sY"] = { "<cmd>:Telescope yaml_schema<cr>", "+ Yaml Schema store" },
+        { "<leader>sY", "<cmd>:Telescope yaml_schema<cr>", desc = "+ Yaml Schema store" },
     },
 
     default = {

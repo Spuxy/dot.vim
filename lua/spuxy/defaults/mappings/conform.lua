@@ -1,5 +1,3 @@
-require("which-key").register({
-    l = {
-        F = { "<cmd>ToggleAutoformat<cr>", "Toggle Format on Save" },
-    },
-}, { prefix = "<leader>" })
+require("which-key").add({
+  { "<leader>lF", "<cmd>ToggleAutoformat<cr>", desc = "Toggle Format on Save" },
+})

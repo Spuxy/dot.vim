@@ -8,6 +8,7 @@ local M = {
 }
 
 function M.config()
+	require("spuxy.lsp.yaml.compat")
 	require("telescope").load_extension("yaml_schema")
 	local cfg = require("yaml-companion").setup({
 		schemas = {
@@ -17,8 +18,17 @@ function M.config()
 			},
 		},
 	})
-  vim.lsp.enable("yamlls")
-  vim.lsp.config("yamlls", cfg)
+	-- yaml-companion (unmaintained) uses deprecated `client.notify`; use the method form
+	cfg.on_init = function(client)
+		-- removed in Neovim 0.12, still called by yaml-companion when switching schemas
+		client.workspace_did_change_configuration = function(settings)
+			client:notify("workspace/didChangeConfiguration", { settings = settings })
+		end
+		client:notify("yaml/supportSchemaSelection", { {} })
+		return true
+	end
+	vim.lsp.config("yamlls", cfg)
+	vim.lsp.enable("yamlls")
 end
 
 return M

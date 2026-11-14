@@ -38,7 +38,7 @@ end
 ---Force a specific language for ltex-ls
 ---@param lang string
 M.set_ltex_lang = function(lang)
-  local clients = vim.lsp.buf_get_clients(0)
+  local clients = vim.lsp.get_clients({ bufnr = 0 })
 
   for _, client in ipairs(clients) do
     if client.name == "ltex" then
@@ -53,13 +53,11 @@ end
 ---Join path segments that were passed as input
 ---@return string
 M.join_paths = function(...)
-  local result = table.concat({ ... }, path_sep)
-  print(result)
-  return result
+  return table.concat({ ... }, "/")
 end
 
 M.get_LSP_clients = function()
-  return vim.lsp.buf_get_clients(0)
+  return vim.lsp.get_clients({ bufnr = 0 })
 end
 
 return M

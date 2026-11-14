@@ -22,7 +22,7 @@ local M = {
 }
 
 function M.config()
-  require("which-key").register(keys.whichkey)
+  require("which-key").add(keys.whichkey)
 
   local icons = require("spuxy.core.icons")
 

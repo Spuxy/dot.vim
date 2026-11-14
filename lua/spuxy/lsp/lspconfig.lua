@@ -11,7 +11,7 @@ local bash_settings = require("spuxy.lsp.sh.settings")
 
 local M = {
   "neovim/nvim-lspconfig",
-  dependencies = { 'saghen/blink.cmp' },
+  dependencies = { "hrsh7th/cmp-nvim-lsp" },
   keys = {
     { "<leader>lsa", "<cmd>:Lspsaga code_action<cr>", desc = "Code Action" },
     { "<leader>ld", "<cmd>Trouble diagnostics toggle filter.buf=0<cr>", desc = "Buffer Diagnostics (Trouble)" },
@@ -190,7 +190,7 @@ local M = {
       })
 
       local capabilities = vim.lsp.protocol.make_client_capabilities()
-      capabilities = vim.tbl_deep_extend("force", capabilities, require("blink.cmp").get_lsp_capabilities())
+      capabilities = vim.tbl_deep_extend("force", capabilities, require("cmp_nvim_lsp").default_capabilities())
       for server, server_opts in pairs(opts.servers) do
         server_opts.capabilities = vim.tbl_deep_extend("force", {}, capabilities, server_opts.capabilities or {})
         vim.lsp.config(server, server_opts)

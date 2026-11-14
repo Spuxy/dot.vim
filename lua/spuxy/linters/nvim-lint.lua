@@ -31,7 +31,21 @@ local M = {
   },
   config = function(_, opts)
     local lint = require("lint")
-    lint.linters_by_ft = opts.linters_by_ft
+
+    -- defaults.linters uses Mason package names; map them to nvim-lint names
+    -- and drop tools nvim-lint has no linter for (e.g. snyk, bacon)
+    local aliases = { ["write-good"] = "write_good" }
+    local by_ft = {}
+    for ft, names in pairs(opts.linters_by_ft) do
+      by_ft[ft] = {}
+      for _, name in ipairs(names) do
+        name = aliases[name] or name
+        if lint.linters[name] then
+          table.insert(by_ft[ft], name)
+        end
+      end
+    end
+    lint.linters_by_ft = by_ft
     local lint_augroup = vim.api.nvim_create_augroup("linting", { clear = true })
     vim.api.nvim_create_autocmd({ "BufWritePost", "BufReadPost", "InsertLeave" }, {
       group = lint_augroup,

@@ -29,7 +29,6 @@ local M = {
     win = {
       padding = { 2, 2, 2, 2 }, -- extra window padding [top, right, bottom, left]
     },
-    ignore_missing = false,
   },
   keys = {
     -- Direct mappings

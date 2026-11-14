@@ -311,7 +311,6 @@ M.find_project_files = function(opts)
   opts = opts or {}
   local ok = pcall(builtin.git_files, opts)
 
-  print(builtin)
   if not ok then
     builtin.find_files(opts)
   end
