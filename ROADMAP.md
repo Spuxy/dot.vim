@@ -19,10 +19,10 @@ plugin versions, and nobody noticed until it was used. These items prevent that.
 | # | Item | Effort | Why |
 |---|------|--------|-----|
 | 1.1 | **Plugin update routine**: `:Lazy update` → open a Go/Python/YAML file → commit `lazy-lock.json` alone as `chore: update plugins`. If something breaks: `git checkout lazy-lock.json` + `:Lazy restore` | none, just a habit | Rollback becomes a one-liner. Updates and config changes never share a commit, so `git bisect` works |
-| 1.2 | **CI startup check**: a GitHub Action that installs Neovim 0.12, runs `nvim --headless "+Lazy! restore" +qa`, then starts nvim on sample files and fails on any message in `:messages` | ~1 h | Catches "master does not start" on push instead of months later on another machine |
-| 1.3 | **Machine-specific settings in `lua/spuxy/local.lua`** (ADR-005): untracked, loaded with `pcall` | ~15 min | Replaces per-machine branches like `ubuntu` |
-| 1.4 | **One-command bootstrap** for a new machine: `nvim --headless "+Lazy! restore" "+MasonToolsInstallSync" "+TSUpdateSync" +qa`, called from Ansible after the requirements are installed | ~30 min | A new machine becomes usable without opening nvim and waiting |
-| 1.5 | Keep the test harness (`~/Working/nvim-config/test/run.sh`) in sync with CI (1.2), or move it into the repo as `scripts/check.sh` once CI uses it | small | One way to test instead of two |
+| 1.2 | ~~CI startup check~~ **done** (ADR-006): `.github/workflows/startup.yml` | | |
+| 1.3 | ~~Machine-specific settings in `lua/spuxy/local.lua`~~ **done** (ADR-005) | | |
+| 1.4 | ~~One-command bootstrap~~ **done** (ADR-006): `scripts/bootstrap.sh` | | |
+| 1.5 | ~~Test harness in the repo~~ **done**: `scripts/check.sh` | | |
 
 ## 2. Simplify
 

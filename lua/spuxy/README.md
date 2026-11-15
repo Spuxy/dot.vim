@@ -46,13 +46,28 @@ lua/spuxy/
 
 ---
 
+## New machine
+
+1. Install the **Requirements** below (`required`, plus the languages you use).
+2. `git clone git@github.com:Spuxy/dot.vim.git ~/.config/nvim`
+3. `~/.config/nvim/scripts/bootstrap.sh`: plugins at the locked versions, Mason
+   tools, debug adapters and treesitter parsers, then checks nothing is missing.
+4. `~/.config/nvim/scripts/check.sh`: starts nvim on sample files and fails on
+   any error or warning. CI (`.github/workflows/startup.yml`) runs steps 3 and 4
+   on every push.
+5. Optional: machine-specific tweaks in `lua/spuxy/local.lua`
+   (copy `lua/spuxy/local.example.lua`, ADR-005).
+
+Updating: `git pull`, then `:Lazy restore` (or `scripts/bootstrap.sh` again).
+
 ## Requirements
 
-External tools that must be present on `$PATH` before opening Neovim.
-Mason auto-installs LSP servers, formatters, linters, and debuggers — but these
-system-level prerequisites must be bootstrapped by Ansible (or manually).
+Everything that must be on `$PATH` for this config to work. Mason installs LSP
+servers, formatters, linters and debuggers itself (`scripts/bootstrap.sh`); the
+tools below are not installed by Mason and have to come from the system package
+manager or the given command.
 
-<!-- BEGIN REQUIREMENTS — machine-readable, scraped by Ansible -->
+<!-- BEGIN REQUIREMENTS -->
 
 ### required
 
@@ -113,8 +128,9 @@ system-level prerequisites must be bootstrapped by Ansible (or manually).
 
 ### mason_auto_installed
 
-These are auto-installed by Mason on first launch — no manual action needed.
-Listed here for Ansible to verify they exist after bootstrap.
+Installed by Mason (`scripts/bootstrap.sh`, or on first launch), no manual
+action needed. The list is `lua/spuxy/defaults/tools.lua`; `scripts/verify.lua`
+checks that all of them are installed.
 
 **LSP servers:** cssls, html, bashls, dockerls, jsonls, helm_ls, yamlls, ansiblels, gopls, pyright, lua_ls, rust_analyzer, clangd, ruby_lsp
 

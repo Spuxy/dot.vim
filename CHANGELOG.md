@@ -10,10 +10,26 @@ Planned work: [ROADMAP.md](ROADMAP.md).
 
 ### Added
 - `ROADMAP.md`: workflow improvements and planned plugins, by priority.
-- ADR-005 (proposed): machine-specific settings go into an untracked
-  `lua/spuxy/local.lua`, not onto branches.
+- `scripts/bootstrap.sh`: sets up a new machine headless (plugins at locked
+  versions, Mason tools, debug adapters, parsers) and verifies nothing is missing.
+- `scripts/check.sh`: headless startup check on sample files, fails on any
+  error or warning.
+- CI: `.github/workflows/startup.yml` runs bootstrap + check on every push (ADR-006).
+- `lua/spuxy/local.lua` (gitignored) for machine-specific tweaks, template
+  `lua/spuxy/local.example.lua`. Switches `vim.g.spuxy_lsp_disabled` and
+  `vim.g.spuxy_colorscheme` (ADR-005).
+- "New machine" section in `lua/spuxy/README.md`.
+
+### Changed
+- Requirements in `lua/spuxy/README.md` describe what this config needs; they
+  are no longer described as scraped by Ansible.
+- Ansible (`dot.ansible/dev_tools.yaml`) only clones the repo, no more `git pull`.
 
 ### Fixed
+- rust-analyzer: `checkOnSave` must be a boolean in current versions
+  (`check.command = "clippy"`).
+- A fresh install pinned lazy.nvim to the `stable` branch instead of the commit
+  in `lazy-lock.json`.
 - Requirements in `lua/spuxy/README.md`:
   - the `tree-sitter` row had an extra column, which broke the table for the
     Ansible scraper. The `required` table now has an `install_cmd` column like

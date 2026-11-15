@@ -93,21 +93,59 @@ for the full list of changes.
 
 ### ADR-005: Machine-specific settings in an untracked local file, not on branches
 
-- **Status**: Proposed (2026-11-15)
+- **Status**: Accepted (2026-11-15)
 - **Context**: The `ubuntu` branch existed only to change two settings on one
   machine. It drifted 10 commits behind `master` and could never be merged.
   The same thing will happen to any per-machine branch.
 - **Options**: (A) per-machine branches, as before: drift, merge conflicts.
   (B) `vim.uv.os_gethostname()` / `vim.fn.has("mac")` checks inside the config:
   tracked, but every machine's quirks live in shared files.
-  (C) an untracked `lua/spuxy/local.lua`, loaded with `pcall` at the end of
-  `init.lua` and listed in `.gitignore`.
-- **Decision**: (C) for personal tweaks (colorscheme, disabling a server), (B) only
-  for OS-level differences that every machine of that OS needs (clipboard
-  provider, paths).
+  (C) an untracked `lua/spuxy/local.lua`, listed in `.gitignore`.
+- **Decision**: (C) for personal tweaks, (B) only for OS-level differences that
+  every machine of that OS needs (clipboard provider, paths).
+  - `init.lua` runs `local.lua` (if it exists) right **before** lazy.nvim. Running
+    it at the end was tried first and did not work: lspconfig loads later, on
+    `BufReadPre`, and enabled gopls again.
+  - Plugin configs read switches set there: `vim.g.spuxy_lsp_disabled = { "gopls" }`
+    (lspconfig + mason-lspconfig skip these servers) and
+    `vim.g.spuxy_colorscheme = "..."`. New switches get added the same way.
+  - No plugins in `local.lua`: lazy.nvim writes every plugin into the tracked
+    `lazy-lock.json`, so the repo would show changes on that one machine. A
+    plugin needed on one machine goes into the repo with a `cond`.
+  - Template: `lua/spuxy/local.example.lua`.
 - **Consequences**: One branch (`master`) on every machine. A machine without
   `local.lua` gets the default config. Tweaks are not backed up by this repo, so
   keep them in chezmoi.
+
+### ADR-006: Bootstrap script + CI startup check; Ansible only clones
+
+- **Status**: Accepted (2026-11-15)
+- **Context**: `master` stopped starting on new plugin versions and nobody
+  noticed until it was used months later. Ansible (`dot.ansible/dev_tools.yaml`)
+  cloned the repo and ran `git pull` on every run, and skipped the pull whenever
+  the working tree was dirty, which `:Lazy update` causes now that
+  `lazy-lock.json` is tracked.
+- **Decision**:
+  - `scripts/bootstrap.sh` installs plugins (locked), Mason tools, debug
+    adapters and parsers headless, then `scripts/verify.lua` fails if anything
+    from `defaults/tools.lua` is missing.
+  - `scripts/check.sh` + `check.lua` start nvim headless on `scripts/samples/*`
+    and fail on any error or warning (`:messages` + snacks notifier).
+  - `.github/workflows/startup.yml` runs both on a clean Ubuntu runner on every
+    push and PR.
+  - Ansible only does the first clone. Updates are a manual `git pull`.
+- **Found by the first clean-machine run** (all fixed):
+  - mason-nvim-dap started its own async install while the script installed
+    the same adapters, and the install was aborted. The script now uses
+    `:MasonInstall` (blocking in headless) and does not load nvim-dap.
+  - Current rust-analyzer rejects `checkOnSave = { command = ... }`. It is now
+    `checkOnSave = true` + `check.command = "clippy"`.
+  - lazy.nvim installed itself from the `stable` branch and ignored its own
+    lockfile entry. `lazy.lua` now checks out the locked commit after cloning.
+- **Consequences**: A new machine needs the requirements, a clone and one
+  script. Breakage from plugin updates shows up in CI. The headless check does
+  not cover insert mode or copilot; the pty test in `~/Working/nvim-config/test`
+  still does.
 
 ### Go tooling: go.nvim only, gopher.nvim removed
 
