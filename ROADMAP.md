@@ -20,9 +20,9 @@ plugin versions, and nobody noticed until it was used. These items prevent that.
 |---|------|--------|-----|
 | 1.1 | **Plugin update routine**: `:Lazy update` → open a Go/Python/YAML file → commit `lazy-lock.json` alone as `chore: update plugins`. If something breaks: `git checkout lazy-lock.json` + `:Lazy restore` | none, just a habit | Rollback becomes a one-liner. Updates and config changes never share a commit, so `git bisect` works |
 | 1.2 | ~~CI startup check~~ **done** (ADR-006): `.github/workflows/startup.yml` | | |
-| 1.3 | ~~Machine-specific settings in `lua/spuxy/local.lua`~~ **done** (ADR-005) | | |
-| 1.4 | ~~One-command bootstrap~~ **done** (ADR-006): `scripts/bootstrap.sh` | | |
-| 1.5 | ~~Test harness in the repo~~ **done**: `scripts/check.sh` | | |
+| 1.3 | ~~Machine-specific `local.lua`~~ **rejected**: one config everywhere (ADR-005) | | |
+| 1.4 | ~~Headless bootstrap~~ **done**, used by CI only (ADR-006) | | |
+| 1.5 | ~~Test harness in the repo~~ **done**: `.github/scripts/` | | |
 
 ## 2. Simplify
 

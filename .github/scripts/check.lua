@@ -1,5 +1,5 @@
--- Headless smoke test, loaded by scripts/check.sh:
---   nvim --headless <file> +"luafile scripts/check.lua"
+-- Headless smoke test, loaded by .github/scripts/check.sh:
+--   nvim --headless <file> +"luafile .github/scripts/check.lua"
 -- Waits until plugins, LSP and linters have settled, then writes every error
 -- and warning (from :messages and the snacks notifier) to $NVIM_CHECK_OUT and
 -- exits with 1 if there were any.

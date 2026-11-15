@@ -10,14 +10,10 @@ Planned work: [ROADMAP.md](ROADMAP.md).
 
 ### Added
 - `ROADMAP.md`: workflow improvements and planned plugins, by priority.
-- `scripts/bootstrap.sh`: sets up a new machine headless (plugins at locked
-  versions, Mason tools, debug adapters, parsers) and verifies nothing is missing.
-- `scripts/check.sh`: headless startup check on sample files, fails on any
-  error or warning.
-- CI: `.github/workflows/startup.yml` runs bootstrap + check on every push (ADR-006).
-- `lua/spuxy/local.lua` (gitignored) for machine-specific tweaks, template
-  `lua/spuxy/local.example.lua`. Switches `vim.g.spuxy_lsp_disabled` and
-  `vim.g.spuxy_colorscheme` (ADR-005).
+- CI: `.github/workflows/startup.yml` installs the config on a clean Ubuntu
+  runner on every push and fails on any error or warning (ADR-006). Helper
+  scripts in `.github/scripts/`.
+- ADR-005: one config for every machine, no per-machine or per-distro overrides.
 - "New machine" section in `lua/spuxy/README.md`.
 
 ### Changed

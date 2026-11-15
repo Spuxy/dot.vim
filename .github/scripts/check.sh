@@ -1,8 +1,9 @@
 #!/bin/sh
 # Starts nvim headless on each sample file (and once without a file) and fails
-# if any error or warning shows up. Used locally and by CI.
-#   scripts/check.sh                   all samples
-#   scripts/check.sh scripts/samples/t.go some/other/file.yaml
+# if any error or warning shows up. CI helper (.github/workflows/startup.yml),
+# not part of the normal setup; nvim installs everything on its own.
+#   .github/scripts/check.sh                all samples
+#   .github/scripts/check.sh .github/scripts/samples/t.go some/other/file.yaml
 # NVIM_CHECK_WAIT=10000 gives slow machines more time (ms, default 6000).
 set -u
 DIR=$(cd "$(dirname "$0")" && pwd)

@@ -1,5 +1,5 @@
-# Fresh-machine test: install everything with scripts/bootstrap.sh, then start
-# nvim on the sample files with scripts/check.sh. Fails on any error/warning.
+# Fresh-machine test: install everything with .github/scripts/bootstrap.sh, then start
+# nvim on the sample files with .github/scripts/check.sh. Fails on any error/warning.
 name: startup
 
 on:
@@ -43,7 +43,7 @@ jobs:
           key: nvim-${{ env.NVIM_VERSION }}-${{ hashFiles('lazy-lock.json', 'lua/spuxy/defaults/tools.lua') }}
 
       - name: Bootstrap
-        run: scripts/bootstrap.sh
+        run: .github/scripts/bootstrap.sh
 
       - name: Startup check
-        run: NVIM_CHECK_WAIT=10000 scripts/check.sh
+        run: NVIM_CHECK_WAIT=10000 .github/scripts/check.sh

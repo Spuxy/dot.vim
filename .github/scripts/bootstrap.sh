@@ -1,9 +1,11 @@
 #!/bin/sh
-# Installs everything nvim needs on a new machine, without opening the UI:
+# CI helper (.github/workflows/startup.yml), not part of the normal setup: on a
+# real machine nvim installs all of this by itself on first start.
+# Installs everything nvim needs, headless, without opening the UI:
 # plugins at the versions in lazy-lock.json, Mason tools, debug adapters,
 # treesitter parsers. Ends with a check that nothing is missing (exit 1 if so).
 # System prerequisites (git, gcc, tree-sitter CLI, node, ...) must already be
-# installed, see lua/spuxy/README.md "Requirements". Safe to run again.
+# installed, see lua/spuxy/README.md "Requirements".
 set -eu
 DIR=$(cd "$(dirname "$0")" && pwd)
 
@@ -26,4 +28,4 @@ nvim --headless \
 echo "==> verify"
 nvim --headless "+luafile $DIR/verify.lua"
 
-echo "==> done. Startup check: scripts/check.sh"
+echo "==> done. Startup check: .github/scripts/check.sh"

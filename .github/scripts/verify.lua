@@ -1,5 +1,5 @@
--- Run by scripts/bootstrap.sh as the last step:
---   nvim --headless +"luafile scripts/verify.lua"
+-- Run by .github/scripts/bootstrap.sh as the last step:
+--   nvim --headless +"luafile .github/scripts/verify.lua"
 -- Exits 1 and lists what is missing if any Mason package or treesitter parser
 -- from lua/spuxy/defaults/tools.lua is not installed.
 local tools = require("spuxy.defaults.tools")

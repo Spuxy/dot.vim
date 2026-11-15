@@ -50,20 +50,22 @@ lua/spuxy/
 
 1. Install the **Requirements** below (`required`, plus the languages you use).
 2. `git clone git@github.com:Spuxy/dot.vim.git ~/.config/nvim`
-3. `~/.config/nvim/scripts/bootstrap.sh`: plugins at the locked versions, Mason
-   tools, debug adapters and treesitter parsers, then checks nothing is missing.
-4. `~/.config/nvim/scripts/check.sh`: starts nvim on sample files and fails on
-   any error or warning. CI (`.github/workflows/startup.yml`) runs steps 3 and 4
-   on every push.
-5. Optional: machine-specific tweaks in `lua/spuxy/local.lua`
-   (copy `lua/spuxy/local.example.lua`, ADR-005).
+3. Start `nvim`. It installs everything itself:
+   - plugins at the locked versions (`install.missing`);
+   - Mason tools (mason-tool-installer, in the background);
+   - treesitter parsers (on the first opened file);
+   - debug adapters (on the first `<leader>d…`).
 
-Updating: `git pull`, then `:Lazy restore` (or `scripts/bootstrap.sh` again).
+Updating: `git pull`, then `:Lazy restore`.
+
+The config is the same on every machine and every distro. There are no
+per-machine overrides (ADR-005). `.github/` holds the CI that tests a fresh
+install on every push (ADR-006); nothing there needs to be run by hand.
 
 ## Requirements
 
 Everything that must be on `$PATH` for this config to work. Mason installs LSP
-servers, formatters, linters and debuggers itself (`scripts/bootstrap.sh`); the
+servers, formatters, linters and debuggers itself; the
 tools below are not installed by Mason and have to come from the system package
 manager or the given command.
 
@@ -128,9 +130,8 @@ manager or the given command.
 
 ### mason_auto_installed
 
-Installed by Mason (`scripts/bootstrap.sh`, or on first launch), no manual
-action needed. The list is `lua/spuxy/defaults/tools.lua`; `scripts/verify.lua`
-checks that all of them are installed.
+Installed by Mason on first launch, no manual action needed. The list is
+`lua/spuxy/defaults/tools.lua`; CI checks that all of them install.
 
 **LSP servers:** cssls, html, bashls, dockerls, jsonls, helm_ls, yamlls, ansiblels, gopls, pyright, lua_ls, rust_analyzer, clangd, ruby_lsp
 
