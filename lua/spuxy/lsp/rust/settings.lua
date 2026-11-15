@@ -8,7 +8,9 @@ return {
       procMacro = {
         enable = true,
       },
-      checkOnSave = {
+      -- rust-analyzer >= 2025: checkOnSave is a boolean, the command lives in check
+      checkOnSave = true,
+      check = {
         command = "clippy",
       },
       diagnostics = {

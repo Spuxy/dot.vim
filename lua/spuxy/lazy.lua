@@ -11,6 +11,14 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
     "--branch=stable", -- latest stable release
     lazypath,
   })
+  -- Pin lazy.nvim itself to lazy-lock.json too (ADR-001); `Lazy restore` skips it
+  local ok, lock = pcall(function()
+    local file = vim.fn.stdpath("config") .. "/lazy-lock.json"
+    return vim.json.decode(table.concat(vim.fn.readfile(file), "\n"))["lazy.nvim"]
+  end)
+  if ok and lock and lock.commit then
+    vim.fn.system({ "git", "-C", lazypath, "checkout", "--quiet", lock.commit })
+  end
 end
 vim.opt.rtp:prepend(lazypath)
 
