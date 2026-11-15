@@ -106,6 +106,12 @@ spec("spuxy.linters.nvim-lint")
 -- Notes
 spec("spuxy.obsidian")
 
+-- Machine-specific tweaks (ADR-005): lua/spuxy/local.lua is gitignored.
+-- Runs before lazy.nvim so plugin configs see the vim.g.spuxy_* values.
+if vim.uv.fs_stat(vim.fn.stdpath("config") .. "/lua/spuxy/local.lua") then
+  require("spuxy.local")
+end
+
 require("spuxy.lazy")
 
 require("spuxy.core.functions")
