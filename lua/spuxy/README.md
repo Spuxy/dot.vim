@@ -1,7 +1,8 @@
 # spuxy — Neovim Config Notes
 
 See also: [CHANGELOG](../../CHANGELOG.md) (what changed) ·
-[DECISION_PLUGINS](../../DECISION_PLUGINS.md) (why, plus proposed plugins).
+[DECISION_PLUGINS](../../DECISION_PLUGINS.md) (why, plus proposed plugins) ·
+[ROADMAP](../../ROADMAP.md) (what next).
 
 ## Current state (2026-11-15)
 
@@ -14,6 +15,8 @@ See also: [CHANGELOG](../../CHANGELOG.md) (what changed) ·
   conform + nvim-lint · nvim-treesitter `main` · telescope · snacks (dashboard,
   notifier, terminal, indent, statuscolumn, toggles) · neo-tree + oil · gitsigns +
   neogit + fugitive · nvim-dap + neotest · go.nvim · tokyonight.
+- Git: one branch, `master` (`refactor` merged, `ubuntu` archived as tag
+  `archive/ubuntu`). Plans and workflow improvements: [ROADMAP](../../ROADMAP.md).
 - Startup check: `nvim --headless "+lua vim.defer_fn(function() local s=require('lazy').stats() print(s.loaded..'/'..s.count) vim.cmd('qa!') end, 1500)"`
 
 ## Architecture
@@ -53,22 +56,23 @@ system-level prerequisites must be bootstrapped by Ansible (or manually).
 
 ### required
 
-| tool | description | brew | apt |
-|------|-------------|------|-----|
-| neovim | Editor, version 0.12+ required | `neovim` | `neovim` |
-| git | Version control | `git` | `git` |
-| rg | Ripgrep — telescope, grug-far, live grep | `ripgrep` | `ripgrep` |
-| fd | Find alternative — telescope file finder | `fd` | `fd-find` |
-| fzf | Fuzzy finder — nvim-bqf dependency | `fzf` | `fzf` |
-| node | Node.js — Mason, copilot | `node` | `nodejs` |
-| trash | Trash CLI — neo-tree delete-to-trash | `trash` | `trash-cli` |
-| make | Build tool — telescope-fzf-native, luasnip jsregexp | `make` | `make` |
-| gcc | C compiler — treesitter parser compilation | `gcc` | `gcc` |
-| tree-sitter | Tree-sitter CLI >= 0.26.1 — parser compilation | | | `cargo install tree-sitter-cli` |
-| curl | HTTP client — plenary.curl, yaml schema detection | `curl` | `curl` |
-| unzip | Archive tool — Mason package extraction | `unzip` | `unzip` |
-| tar | Archive tool — Mason package extraction | pre-installed | `tar` |
-| gzip | Compression — Mason package extraction | pre-installed | `gzip` |
+| tool | description | brew | apt | install_cmd |
+|------|-------------|------|-----|-------------|
+| neovim | Editor, version 0.12+ required | `neovim` | `neovim` | |
+| git | Version control | `git` | `git` | |
+| rg | Ripgrep — telescope, grug-far, live grep | `ripgrep` | `ripgrep` | |
+| fd | Find alternative — telescope file finder | `fd` | `fd-find` | |
+| fzf | Fuzzy finder — nvim-bqf dependency | `fzf` | `fzf` | |
+| node | Node.js — Mason, copilot | `node` | `nodejs` | |
+| trash | Trash CLI — neo-tree delete-to-trash | `trash` | `trash-cli` | |
+| make | Build tool — telescope-fzf-native, luasnip jsregexp | `make` | `make` | |
+| gcc | C compiler — treesitter parser compilation | `gcc` | `gcc` | |
+| tree-sitter | Tree-sitter CLI >= 0.26.1 — nvim-treesitter `main` compiles parsers with it | `tree-sitter-cli` | | `cargo install --locked tree-sitter-cli` (Arch: `pacman -S tree-sitter-cli`) |
+| curl | HTTP client — plenary.curl, yaml schema detection | `curl` | `curl` | |
+| unzip | Archive tool — Mason package extraction | `unzip` | `unzip` | |
+| tar | Archive tool — Mason package extraction | pre-installed | `tar` | |
+| gzip | Compression — Mason package extraction | pre-installed | `gzip` | |
+| clipboard | System clipboard provider for `clipboard=unnamedplus` (Wayland or X11) | pre-installed (pbcopy) | `wl-clipboard` or `xclip` | |
 
 ### optional_languages
 
@@ -77,9 +81,8 @@ system-level prerequisites must be bootstrapped by Ansible (or manually).
 | go | Go toolchain — gopls, delve, go.nvim | `go` | `golang` | |
 | python3 | Python runtime — pyright, debugpy, nvim-lint | `python` | `python3` | |
 | pip | Python packages — pylint, black, isort | included with python | `python3-pip` | |
-| cargo | Rust toolchain — rust-analyzer, blink.cmp build | `rustup` | `rustup` | `curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \| sh` |
+| cargo | Rust toolchain — rustfmt, cargo-based tools | `rustup` | `rustup` | `curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \| sh` |
 | rustfmt | Rust formatter — not in Mason | | | `rustup component add rustfmt` |
-| rust-analyzer | Rust LSP — not in Mason | | | `rustup component add rust-analyzer` |
 | ruby | Ruby runtime — ruby_lsp, rubocop | `ruby` | `ruby-full` | |
 | gem | Ruby packages — puppet-languageserver | included with ruby | included with ruby | |
 | lua | Lua runtime — selene linter | `lua` | `lua5.4` | |
@@ -121,7 +124,7 @@ Listed here for Ansible to verify they exist after bootstrap.
 
 **Debuggers:** debugpy, delve, bash-debug-adapter, codelldb
 
-**Treesitter parsers:** bash, c, cmake, cpp, css, dockerfile, go, hcl, html, javascript, json, jsonc, lua, markdown, markdown_inline, query, python, regex, ruby, rust, terraform, toml, tsx, typescript, vim, yaml
+**Treesitter parsers** (installed by nvim-treesitter, compiled with the `tree-sitter` CLI): bash, c, cmake, comment, cpp, css, dockerfile, go, gomod, gosum, gotmpl, gowork, hcl, html, javascript, json, lua, markdown, markdown_inline, python, query, regex, ruby, rust, sql, terraform, toml, tsx, typescript, vim, yaml
 
 <!-- END REQUIREMENTS -->
 
@@ -139,18 +142,18 @@ All installable tools are declared here. Three consumers read from it:
 
 ---
 
-## Tools NOT installed by Mason (manage manually)
+## Tools NOT auto-installed by Mason (manage manually)
 
-These must be available on `$PATH` but are intentionally excluded from Mason:
+These must be available on `$PATH` but are not in `defaults/tools.lua`. Some
+exist in the Mason registry and can be installed by hand with `:MasonInstall`:
 
 | Tool | Language | How to install |
 |------|----------|----------------|
 | `rustfmt` | Rust | `rustup component add rustfmt` |
-| `rust-analyzer` | Rust | `rustup component add rust-analyzer` |
-| `bacon` | Rust | `cargo install bacon` — background compiler, not a linter |
-| `snyk` | Security | https://docs.snyk.io/snyk-cli/install-or-update-the-snyk-cli |
-| `sphinx-lint` | RST | `pip install sphinx-lint` |
-| `puppet-languageserver` | Puppet | `gem install puppet-editor-services` or bundled with Puppet Agent |
+| `bacon` | Rust | `cargo install bacon` or `:MasonInstall bacon` — background compiler, not a linter |
+| `snyk` | Security | `:MasonInstall snyk` or https://docs.snyk.io/snyk-cli/install-or-update-the-snyk-cli. Its LSP (`snyk_ls`) is never auto-started (needs auth) |
+| `sphinx-lint` | RST | `pip install sphinx-lint` or `:MasonInstall sphinx-lint` |
+| `puppet-languageserver` | Puppet | `:MasonInstall puppet-editor-services`, `gem install puppet-editor-services` or bundled with Puppet Agent |
 | `ruby-debug-ide` + `debase` | Ruby (debugger) | `gem install ruby-debug-ide debase` — no Mason package available |
 
 > **Rule:** if a tool is not in the [Mason registry](https://mason-registry.dev/registry/list),

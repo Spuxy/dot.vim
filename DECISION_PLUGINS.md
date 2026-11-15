@@ -86,6 +86,28 @@ for the full list of changes.
 - **Consequences**: If the duplicate gopls results on Linux come back, fix the root
   cause (most likely two gopls clients attached: go.nvim plus lspconfig) instead of
   disabling the LSP.
+- **Follow-up (2026-11-15)**: `master` pushed; both remote branches deleted.
+  The `ubuntu` commit (`ef1fa4e`) is kept as the tag `archive/ubuntu`
+  (`git show archive/ubuntu`). Machine-specific settings should not live on a
+  branch again, see ADR-005.
+
+### ADR-005: Machine-specific settings in an untracked local file, not on branches
+
+- **Status**: Proposed (2026-11-15)
+- **Context**: The `ubuntu` branch existed only to change two settings on one
+  machine. It drifted 10 commits behind `master` and could never be merged.
+  The same thing will happen to any per-machine branch.
+- **Options**: (A) per-machine branches, as before: drift, merge conflicts.
+  (B) `vim.uv.os_gethostname()` / `vim.fn.has("mac")` checks inside the config:
+  tracked, but every machine's quirks live in shared files.
+  (C) an untracked `lua/spuxy/local.lua`, loaded with `pcall` at the end of
+  `init.lua` and listed in `.gitignore`.
+- **Decision**: (C) for personal tweaks (colorscheme, disabling a server), (B) only
+  for OS-level differences that every machine of that OS needs (clipboard
+  provider, paths).
+- **Consequences**: One branch (`master`) on every machine. A machine without
+  `local.lua` gets the default config. Tweaks are not backed up by this repo, so
+  keep them in chezmoi.
 
 ### Go tooling: go.nvim only, gopher.nvim removed
 

@@ -6,8 +6,26 @@ The *why* behind each change lives in [DECISION_PLUGINS.md](DECISION_PLUGINS.md)
 
 ## [Unreleased]
 
-Nothing yet. Planned work is tracked under **Proposed** in
-[DECISION_PLUGINS.md](DECISION_PLUGINS.md#proposed-decisions).
+Planned work: [ROADMAP.md](ROADMAP.md).
+
+### Added
+- `ROADMAP.md`: workflow improvements and planned plugins, by priority.
+- ADR-005 (proposed): machine-specific settings go into an untracked
+  `lua/spuxy/local.lua`, not onto branches.
+
+### Fixed
+- Requirements in `lua/spuxy/README.md`:
+  - the `tree-sitter` row had an extra column, which broke the table for the
+    Ansible scraper. The `required` table now has an `install_cmd` column like
+    the other tables.
+  - added a clipboard provider (`wl-clipboard` / `xclip`).
+  - `rust-analyzer` is installed by Mason, not by rustup.
+  - snyk, sphinx-lint and puppet-languageserver can be installed with `:MasonInstall`.
+  - the treesitter parser list now matches `defaults/tools.lua` (31 parsers).
+
+### Repository
+- `master` pushed. Remote branches `refactor` (fully merged) and `ubuntu` deleted.
+  The `ubuntu` commit is kept as the tag `archive/ubuntu`.
 
 ## 2026-11-15: Stabilisation on Neovim 0.12
 
