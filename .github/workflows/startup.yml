@@ -1,0 +1,49 @@
+# Fresh-machine test: install everything with scripts/bootstrap.sh, then start
+# nvim on the sample files with scripts/check.sh. Fails on any error/warning.
+name: startup
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      NVIM_VERSION: v0.12.6
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Link config to ~/.config/nvim
+        run: mkdir -p ~/.config && ln -s "$GITHUB_WORKSPACE" ~/.config/nvim
+
+      - name: Install Neovim ${{ env.NVIM_VERSION }}
+        run: |
+          curl -fsSL "https://github.com/neovim/neovim/releases/download/${NVIM_VERSION}/nvim-linux-x86_64.tar.gz" \
+            | sudo tar -xz -C /opt
+          echo /opt/nvim-linux-x86_64/bin >> "$GITHUB_PATH"
+
+      # lua/spuxy/README.md "Requirements". Go, Python, Node, Ruby, Rust, gcc,
+      # make, curl and unzip are already on the runner image.
+      - name: Install requirements
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ripgrep fd-find fzf trash-cli xclip
+          npm install -g "tree-sitter-cli@^0.26.1"
+
+      - name: Cache plugins, Mason tools and parsers
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.local/share/nvim
+            ~/.cache/nvim
+          key: nvim-${{ env.NVIM_VERSION }}-${{ hashFiles('lazy-lock.json', 'lua/spuxy/defaults/tools.lua') }}
+
+      - name: Bootstrap
+        run: scripts/bootstrap.sh
+
+      - name: Startup check
+        run: NVIM_CHECK_WAIT=10000 scripts/check.sh
