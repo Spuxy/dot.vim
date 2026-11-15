@@ -24,10 +24,6 @@ local M = {
   },
   config = function()
     apply(false)
-    -- vim.g.spuxy_colorscheme: different colorscheme on this machine (lua/spuxy/local.lua)
-    if vim.g.spuxy_colorscheme then
-      vim.cmd.colorscheme(vim.g.spuxy_colorscheme)
-    end
   end,
 }
 

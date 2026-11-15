@@ -50,10 +50,7 @@ local M = {
     require("mason-lspconfig").setup({
       ensure_installed = defaults.lsp_servers,
       -- snyk is installed as a CLI tool; don't auto-start its LSP (needs auth)
-      -- plus servers turned off on this machine (vim.g.spuxy_lsp_disabled, lua/spuxy/local.lua)
-      automatic_enable = {
-        exclude = vim.list_extend({ "snyk_ls" }, vim.g.spuxy_lsp_disabled or {}),
-      },
+      automatic_enable = { exclude = { "snyk_ls" } },
     })
   end
 }

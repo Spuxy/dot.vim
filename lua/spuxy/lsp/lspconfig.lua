@@ -110,18 +110,12 @@ local M = {
 
     local capabilities = require("blink.cmp").get_lsp_capabilities()
 
-    -- vim.g.spuxy_lsp_disabled: servers turned off on this machine (lua/spuxy/local.lua)
-    local disabled = vim.g.spuxy_lsp_disabled or {}
     for server, server_opts in pairs(opts.servers) do
-      if vim.list_contains(disabled, server) then
-        goto continue
-      end
       server_opts = vim.tbl_deep_extend("force", {}, server_opts, {
         capabilities = vim.tbl_deep_extend("force", {}, capabilities, server_opts.capabilities or {}),
       })
       vim.lsp.config(server, server_opts)
       vim.lsp.enable(server)
-      ::continue::
     end
   end,
 }
