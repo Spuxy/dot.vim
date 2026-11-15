@@ -18,7 +18,11 @@ nvim --headless "+MasonToolsInstallSync" +qa
 # :MasonInstall blocks in headless mode. nvim-dap is not loaded here on purpose:
 # its config starts mason-nvim-dap's own async install, which would race this one.
 echo "==> Mason debug adapters"
-nvim --headless "+lua local r = require('mason-registry') local todo = vim.tbl_filter(function(p) return not r.is_installed(p) end, require('spuxy.defaults.tools').debuggers) if #todo > 0 then vim.cmd('MasonInstall ' .. table.concat(todo, ' ')) end" +qa
+# Run as an ex command: under `lua vim.cmd()` any stderr line from an installer
+# (e.g. go's "switching to go1.x") becomes a Lua error and aborts the command.
+nvim --headless \
+  "+lua local r = require('mason-registry') vim.g.todo = table.concat(vim.tbl_filter(function(p) return not r.is_installed(p) end, require('spuxy.defaults.tools').debuggers), ' ')" \
+  "+if g:todo != '' | execute 'MasonInstall ' .. g:todo | endif" +qa
 
 echo "==> treesitter parsers"
 nvim --headless \

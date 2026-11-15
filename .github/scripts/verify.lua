@@ -32,6 +32,19 @@ end
 
 if #missing > 0 then
   io.stdout:write("missing:\n  " .. table.concat(missing, "\n  ") .. "\n")
+  -- Show why: Mason's log lines about the missing packages
+  local log = vim.fn.stdpath("log") .. "/mason.log"
+  if vim.uv.fs_stat(log) then
+    for _, line in ipairs(vim.fn.readfile(log)) do
+      for _, m in ipairs(missing) do
+        local name = m:match("^mason: (.+)$")
+        if name and line:find(name, 1, true) then
+          io.stdout:write("  log: " .. line:sub(1, 400) .. "\n")
+          break
+        end
+      end
+    end
+  end
   vim.cmd("cquit 1")
 end
 io.stdout:write("all tools and parsers installed\n")

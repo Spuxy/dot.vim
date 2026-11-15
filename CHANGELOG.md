@@ -22,6 +22,8 @@ Planned work: [ROADMAP.md](ROADMAP.md).
 - Ansible (`dot.ansible/dev_tools.yaml`) only clones the repo, no more `git pull`.
 
 ### Fixed
+- obsidian.nvim broke every markdown file on a machine without the vault
+  ("At least one workspace is required"). It now only loads when the vault exists.
 - rust-analyzer: `checkOnSave` must be a boolean in current versions
   (`check.command = "clippy"`).
 - A fresh install pinned lazy.nvim to the `stable` branch instead of the commit

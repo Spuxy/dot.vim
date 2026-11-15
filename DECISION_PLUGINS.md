@@ -137,6 +137,8 @@ for the full list of changes.
     `checkOnSave = true` + `check.command = "clippy"`.
   - lazy.nvim installed itself from the `stable` branch and ignored its own
     lockfile entry. `lazy.lua` now checks out the locked commit after cloning.
+  - obsidian.nvim failed on every markdown file when the vault directory does
+    not exist. The spec now has a `cond` on the vault path.
 - **Consequences**: A new machine needs the requirements, a clone and one start
   of nvim. Breakage from plugin updates shows up in CI. The headless check
   does not cover insert mode or copilot.
