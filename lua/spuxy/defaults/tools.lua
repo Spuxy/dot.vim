@@ -16,6 +16,13 @@ return {
     "rust_analyzer",
     "clangd",
     "ruby_lsp",
+    -- configured in lsp/lspconfig.lua; listed here so a fresh machine has them
+    "harper_ls",
+    "marksman",
+    "templ",
+    "terraformls",
+    "tinymist",
+    "ts_ls",
   },
 
   formatters = {

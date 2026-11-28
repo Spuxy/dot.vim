@@ -47,6 +47,25 @@ vim.defer_fn(function()
     end
   end
 
+  -- Since 0.12 an invalid server config (e.g. binary not installed) only goes to
+  -- lsp.log, never to :messages. Read what this run appended to it.
+  local offset = tonumber(vim.env.NVIM_CHECK_LSPLOG_OFFSET or "")
+  local log = offset and io.open(vim.lsp.log.get_filename(), "r")
+  if log then
+    log:seek("set", offset)
+    local seen = {}
+    for line in log:lines() do
+      if line:find('invalid "[%w_]+" config') or line:find("[Ss]pawning language server") then
+        local msg = line:gsub("^[^\t]*\t", "") -- drop "[ERROR][time] file:line"
+        if not seen[msg] then
+          seen[msg] = true
+          table.insert(problems, "[lsp.log] " .. msg)
+        end
+      end
+    end
+    log:close()
+  end
+
   local f = assert(io.open(assert(vim.env.NVIM_CHECK_OUT, "NVIM_CHECK_OUT not set"), "w"))
   f:write(table.concat(problems, "\n"))
   f:close()

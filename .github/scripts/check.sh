@@ -10,12 +10,16 @@ DIR=$(cd "$(dirname "$0")" && pwd)
 OUT=$(mktemp)
 trap 'rm -f "$OUT"' EXIT
 export NVIM_CHECK_OUT="$OUT"
+LSPLOG=$(nvim --headless --clean +'lua io.stdout:write(vim.lsp.log.get_filename())' +qa 2>/dev/null)
 
 [ $# -eq 0 ] && set -- "" "$DIR"/samples/*
 
 fail=0
 for f in "$@"; do
   : >"$OUT"
+  # lsp.log size before this run; check.lua only reads what is written after it
+  NVIM_CHECK_LSPLOG_OFFSET=$(wc -c <"$LSPLOG" 2>/dev/null || echo 0)
+  export NVIM_CHECK_LSPLOG_OFFSET
   timeout 90 nvim --headless ${f:+"$f"} "+luafile $DIR/check.lua" >/dev/null 2>&1 </dev/null
   rc=$?
   name=${f:-<no file>}
