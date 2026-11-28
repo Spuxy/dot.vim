@@ -4,10 +4,10 @@ See also: [CHANGELOG](../../CHANGELOG.md) (what changed) ·
 [DECISION_PLUGINS](../../DECISION_PLUGINS.md) (why, plus proposed plugins) ·
 [ROADMAP](../../ROADMAP.md) (what next).
 
-## Current state (2026-11-15)
+## Current state (2026-11-28)
 
-- **Neovim 0.12+**, lazy.nvim, 83 plugins; **21 load at startup**, the rest lazy-load
-  (policy: ADR-002 in DECISION_PLUGINS). Config startup cost ~45 ms.
+- **Neovim 0.12+**, lazy.nvim, 83 plugins; **18 load at startup**, the rest lazy-load
+  (policy: ADR-002 in DECISION_PLUGINS). Startup ~50 ms.
 - Plugin versions are pinned by the tracked `lazy-lock.json` (ADR-001). After
   `git pull`, run `:Lazy restore` to match it exactly. A fresh clone installs
   everything on first start.
@@ -133,7 +133,7 @@ manager or the given command.
 Installed by Mason on first launch, no manual action needed. The list is
 `lua/spuxy/defaults/tools.lua`; CI checks that all of them install.
 
-**LSP servers:** cssls, html, bashls, dockerls, jsonls, helm_ls, yamlls, ansiblels, gopls, pyright, lua_ls, rust_analyzer, clangd, ruby_lsp
+**LSP servers:** cssls, html, bashls, dockerls, jsonls, helm_ls, yamlls, ansiblels, gopls, pyright, lua_ls, rust_analyzer, clangd, ruby_lsp, harper_ls, marksman, templ, terraformls, tinymist, ts_ls
 
 **Formatters:** clang-format, goimports, gofumpt, prettier, stylua, shfmt, isort, ruff, black, rubocop, yamlfmt
 
@@ -156,6 +156,10 @@ All installable tools are declared here. Three consumers read from it:
 
 **When adding a new language, update all four sections in `defaults/tools.lua`:**
 `lsp_servers`, `formatters`, `linters`, `treesitter` (and `debuggers` if needed).
+
+Every server in `lsp/lspconfig.lua` must also be in `lsp_servers` (unless it is
+listed below as manual, like `puppet`). Otherwise it is missing on a new machine,
+and Neovim 0.12 only reports that in `lsp.log`; the CI check reads `lsp.log` for this.
 
 ---
 

@@ -2,6 +2,7 @@ local M = {
   "L3MON4D3/LuaSnip",
   -- follow latest release.
   version = "v2.*", -- Replace <CurrentMajor> by the latest released major (first number of latest release)
+  lazy = true, -- loaded by blink.cmp (dependency), not at startup
   -- install jsregexp (optional!).
   build = "make install_jsregexp",
   dependencies = {

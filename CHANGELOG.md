@@ -17,11 +17,22 @@ Planned work: [ROADMAP.md](ROADMAP.md).
 - "New machine" section in `lua/spuxy/README.md`.
 
 ### Changed
+- `clangd_extensions.nvim` loads on C/C++ filetypes and LuaSnip loads with
+  blink.cmp, instead of both at startup (21 → 18 plugins at startup).
 - Requirements in `lua/spuxy/README.md` describe what this config needs; they
   are no longer described as scraped by Ansible.
 - Ansible (`dot.ansible/dev_tools.yaml`) only clones the repo, no more `git pull`.
 
 ### Fixed
+- Six LSP servers configured in `lsp/lspconfig.lua` were never installed by Mason
+  (`harper_ls`, `marksman`, `templ`, `terraformls`, `tinymist`, `ts_ls`), so
+  every buffer logged `invalid "harper_ls" config` to `lsp.log`. They are now in
+  `defaults/tools.lua`.
+- CI check missed that: since Neovim 0.12 invalid LSP configs go only to
+  `lsp.log`. `.github/scripts/check.lua` now also reads the lines each run adds
+  to `lsp.log`.
+- `:checkhealth lazy` reported a missing luarocks; no plugin needs it, so
+  `rocks.enabled = false`.
 - obsidian.nvim broke every markdown file on a machine without the vault
   ("At least one workspace is required"). It now only loads when the vault exists.
 - rust-analyzer: `checkOnSave` must be a boolean in current versions

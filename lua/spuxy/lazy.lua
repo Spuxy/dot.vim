@@ -37,6 +37,8 @@ require("lazy").setup({
   ui = {
     border = "rounded",
   },
+  -- no plugin needs luarocks; avoids the hererocks errors in :checkhealth lazy
+  rocks = { enabled = false },
   checker = { enabled = not functions.is_editing_git_commit(), frequency = 86400 }, -- automatically check for plugin updates every 24h
   change_detection = {
     enabled = true,
