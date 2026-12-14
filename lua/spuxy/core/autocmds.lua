@@ -98,6 +98,16 @@ api.nvim_create_autocmd("FileType", {
   desc = "gf understands require() paths in Lua",
 })
 
+-- Markdown is prose: no line numbers (linting is off too, see linters/toggle.lua)
+api.nvim_create_autocmd("FileType", {
+  pattern = "markdown",
+  callback = function()
+    vim.opt_local.number = false
+    vim.opt_local.relativenumber = false
+  end,
+  desc = "No line numbers in markdown",
+})
+
 api.nvim_create_autocmd("TextYankPost", {
   callback = function()
     vim.highlight.on_yank()

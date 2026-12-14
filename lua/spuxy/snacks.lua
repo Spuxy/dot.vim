@@ -66,7 +66,9 @@ local M = {
         git_hl = true, -- colour the fold indicator with git diff colours
       },
     },
-    toggle = { enabled = true },
+    -- which-key: plain name + on/off icon; snacks' default label is the action
+    -- ("Disable X" while X is on), which reads like the opposite state
+    toggle = { enabled = true, wk_desc = "" },
     words = { enabled = true },
   },
   config = function(_, opts)
@@ -99,15 +101,31 @@ local M = {
         vim.api.nvim_set_option_value("colorcolumn", state and "79" or "", {})
       end,
     }):map("<leader>TO")
+    -- remember the virtual_text table from lsp/lspconfig.lua; setting `true`
+    -- back would drop its icons and spacing
+    local virtual_text_opts = true
     Snacks.toggle({
       name = "Virtual Text",
       get = function()
         return vim.diagnostic.config().virtual_text ~= false
       end,
       set = function(state)
-        vim.diagnostic.config({ virtual_text = state })
+        local current = vim.diagnostic.config().virtual_text
+        if not state and current then
+          virtual_text_opts = current
+        end
+        vim.diagnostic.config({ virtual_text = state and virtual_text_opts or false })
       end,
     }):map("<leader>Tt")
+    Snacks.toggle({
+      name = "Linting",
+      get = function()
+        return require("spuxy.linters.toggle").enabled(0)
+      end,
+      set = function(state)
+        require("spuxy.linters.toggle").set(0, state)
+      end,
+    }):map("<leader>TL")
     Snacks.toggle({
       name = "Inline Blame",
       get = function()

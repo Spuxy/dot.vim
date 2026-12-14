@@ -26,6 +26,12 @@ Planned work: [ROADMAP.md](ROADMAP.md).
   merges all servers' answers. lspsaga's "implement" sign is off too (its
   virtual text stays).
 - Diagnostics are no longer underlined; the virtual text marks the line.
+- Markdown: no line numbers and linting off by default. Linting (`<leader>TL`)
+  is per buffer and covers nvim-lint plus the lint-only servers harper_ls and
+  ltex_plus, which are detached from the buffer while it is off
+  (`linters/toggle.lua`). Code buffers keep linting on.
+- which-key Toggle menu shows the plain name with an on/off icon; the snacks
+  default label was the action ("Disable Line Numbers" while they are on).
 - `clangd_extensions.nvim` loads on C/C++ filetypes and LuaSnip loads with
   blink.cmp, instead of both at startup (21 → 18 plugins at startup).
 - Requirements in `lua/spuxy/README.md` describe what this config needs; they
@@ -33,6 +39,10 @@ Planned work: [ROADMAP.md](ROADMAP.md).
 - Ansible (`dot.ansible/dev_tools.yaml`) only clones the repo, no more `git pull`.
 
 ### Fixed
+- Turning diagnostic virtual text back on (`<leader>Tt`) replaced its settings
+  with `true`, losing the icons. It now restores the previous settings.
+- `:ToggleLinting` cleared all diagnostics of the buffer, including LSP ones,
+  and `<leader>TL` had no on/off state in which-key.
 - Six LSP servers configured in `lsp/lspconfig.lua` were never installed by Mason
   (`harper_ls`, `marksman`, `templ`, `terraformls`, `tinymist`, `ts_ls`), so
   every buffer logged `invalid "harper_ls" config` to `lsp.log`. They are now in

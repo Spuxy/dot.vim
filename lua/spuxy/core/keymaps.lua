@@ -89,7 +89,7 @@ keymap("n", "<leader>fp", function()
 end, { desc = "Copy file path" })
 
 
--- toggles (Tn/Th/Tl/Tv/Ts/Tw/Tc/TO/Tt/Tb/TI/Td/Ti/TW → snacks.lua init)
+-- toggles (Tn/Th/Tl/Tv/Ts/Tw/Tc/TO/Tt/Tb/TL/TI/Td/Ti/TW → snacks.lua init)
 
 -- Spelling
 keymap("n", "<leader>zl", "<cmd>Telescope spell_suggest<cr>", { desc = "List corrections" })
