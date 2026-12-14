@@ -23,6 +23,8 @@ return {
     "terraformls",
     "tinymist",
     "ts_ls",
+    "ols",
+    "zls",
   },
 
   formatters = {
@@ -73,6 +75,7 @@ return {
     "lua",
     "markdown",
     "markdown_inline",
+    "odin",
     "query",
     "python",
     "regex",
@@ -84,6 +87,7 @@ return {
     "typescript",
     "vim",
     "yaml",
+    "zig",
   },
 
   debuggers = {

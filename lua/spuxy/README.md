@@ -133,7 +133,7 @@ manager or the given command.
 Installed by Mason on first launch, no manual action needed. The list is
 `lua/spuxy/defaults/tools.lua`; CI checks that all of them install.
 
-**LSP servers:** cssls, html, bashls, dockerls, jsonls, helm_ls, yamlls, ansiblels, gopls, pyright, lua_ls, rust_analyzer, clangd, ruby_lsp, harper_ls, marksman, templ, terraformls, tinymist, ts_ls
+**LSP servers:** cssls, html, bashls, dockerls, jsonls, helm_ls, yamlls, ansiblels, gopls, pyright, lua_ls, rust_analyzer, clangd, ruby_lsp, harper_ls, marksman, templ, terraformls, tinymist, ts_ls, ols, zls
 
 **Formatters:** clang-format, goimports, gofumpt, prettier, stylua, shfmt, isort, ruff, black, rubocop, yamlfmt
 
@@ -141,7 +141,7 @@ Installed by Mason on first launch, no manual action needed. The list is
 
 **Debuggers:** debugpy, delve, bash-debug-adapter, codelldb
 
-**Treesitter parsers** (installed by nvim-treesitter, compiled with the `tree-sitter` CLI): bash, c, cmake, comment, cpp, css, dockerfile, go, gomod, gosum, gotmpl, gowork, hcl, html, javascript, json, lua, markdown, markdown_inline, python, query, regex, ruby, rust, sql, terraform, toml, tsx, typescript, vim, yaml
+**Treesitter parsers** (installed by nvim-treesitter, compiled with the `tree-sitter` CLI): bash, c, cmake, comment, cpp, css, dockerfile, go, gomod, gosum, gotmpl, gowork, hcl, html, javascript, json, lua, markdown, markdown_inline, odin, python, query, regex, ruby, rust, sql, terraform, toml, tsx, typescript, vim, yaml, zig
 
 <!-- END REQUIREMENTS -->
 

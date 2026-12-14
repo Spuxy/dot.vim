@@ -33,6 +33,7 @@ local M = {
       lua_ls = lua_settings,
       clangd = c_settings,
       marksman = {},
+      ols = {},
       pyright = python_settings,
       rust_analyzer = rust_settings,
       templ = {},
@@ -41,6 +42,7 @@ local M = {
       },
       tinymist = {},
       ts_ls = {},
+      zls = {},
       -- yamlls built in config() below
       puppet = puppet_settings,
       ruby_lsp = ruby_settings,

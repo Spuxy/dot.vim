@@ -39,6 +39,12 @@ Planned work: [ROADMAP.md](ROADMAP.md).
 - Ansible (`dot.ansible/dev_tools.yaml`) only clones the repo, no more `git pull`.
 
 ### Fixed
+- The statusline showed only the first attached LSP client, usually harper_ls,
+  which looked as if no language server had loaded. It now lists all language
+  servers of the buffer and leaves out the lint-only ones.
+- Zig had no language server (`zls`), and Odin's `ols` worked only where it had
+  been installed by hand. Both are now in `defaults/tools.lua`, with the `zig`
+  and `odin` treesitter parsers.
 - Markdown bold, italic, `inline code` and links never rendered: a custom
   markdown injection query in `treesitter.lua` (a Neovim 0.11 crash
   workaround) dropped the `markdown_inline` injection. The override is gone;

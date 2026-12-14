@@ -180,15 +180,18 @@ local M = {
 
     ins_left({
       function()
+        -- every language server of the buffer; lint-only ones (harper_ls) are
+        -- left out, they attach to all code and say nothing about the language
+        local lint_clients = require("spuxy.linters.toggle").lint_clients
         local buf_ft = vim.bo.filetype
-        local clients = vim.lsp.get_clients({ bufnr = 0 })
-        for _, client in ipairs(clients) do
+        local names = {}
+        for _, client in ipairs(vim.lsp.get_clients({ bufnr = 0 })) do
           local ft = client.config.filetypes
-          if ft and vim.fn.index(ft, buf_ft) ~= -1 then
-            return client.name
+          if ft and vim.tbl_contains(ft, buf_ft) and not lint_clients[client.name] then
+            names[#names + 1] = client.name
           end
         end
-        return "No LSP"
+        return #names > 0 and table.concat(names, ", ") or "No LSP"
       end,
       icon = "󰒓",
       color = { fg = "#ffffff", gui = "bold" },
