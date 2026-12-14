@@ -17,6 +17,15 @@ Planned work: [ROADMAP.md](ROADMAP.md).
 - "New machine" section in `lua/spuxy/README.md`.
 
 ### Changed
+- Diagnostics are shown as virtual text at the end of the line (with the
+  severity icon) instead of signs in the sign column. The sign column keeps
+  only git signs and DAP breakpoints.
+- Code-action lightbulb: lspsaga's sign replaced by `lsp/lightbulb.lua`, a 💡 at
+  the end of the cursor line. lspsaga let the last server's answer win, so
+  harper_ls (no actions) often hid the bulb from lua_ls/gopls; the new module
+  merges all servers' answers. lspsaga's "implement" sign is off too (its
+  virtual text stays).
+- Diagnostics are no longer underlined; the virtual text marks the line.
 - `clangd_extensions.nvim` loads on C/C++ filetypes and LuaSnip loads with
   blink.cmp, instead of both at startup (21 → 18 plugins at startup).
 - Requirements in `lua/spuxy/README.md` describe what this config needs; they

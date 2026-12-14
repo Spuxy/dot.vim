@@ -47,18 +47,25 @@ local M = {
     },
   },
   config = function(_, opts)
+    local severity_icon = {
+      [vim.diagnostic.severity.ERROR] = icons.diagnostics.Error,
+      [vim.diagnostic.severity.WARN]  = icons.diagnostics.Warning,
+      [vim.diagnostic.severity.HINT]  = icons.diagnostics.Hint,
+      [vim.diagnostic.severity.INFO]  = icons.diagnostics.Information,
+    }
+
     vim.diagnostic.config({
-      signs = {
-        text = {
-          [vim.diagnostic.severity.ERROR] = icons.diagnostics.Error,
-          [vim.diagnostic.severity.WARN]  = icons.diagnostics.Warning,
-          [vim.diagnostic.severity.HINT]  = icons.diagnostics.Hint,
-          [vim.diagnostic.severity.INFO]  = icons.diagnostics.Information,
-        },
+      -- diagnostics at the end of the line instead of in the sign column
+      signs = false,
+      virtual_text = {
+        spacing = 2,
+        source = "if_many",
+        prefix = function(diagnostic)
+          return severity_icon[diagnostic.severity]
+        end,
       },
-      virtual_text = false,
       update_in_insert = false,
-      underline = true,
+      underline = false, -- the virtual text on the line is enough
       severity_sort = true,
       float = {
         focusable = true,
@@ -101,6 +108,9 @@ local M = {
         end
       end,
     })
+
+    -- Code-action lightbulb as virtual text (instead of a sign)
+    require("spuxy.lsp.lightbulb").setup()
 
     -- Build yamlls settings here so schemastore.nvim (a dependency) is guaranteed loaded
     opts.servers.yamlls = require("spuxy.lsp.yaml.settings")

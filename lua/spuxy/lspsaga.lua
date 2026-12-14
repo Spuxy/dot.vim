@@ -3,6 +3,8 @@ local M = {
   event = "LspAttach", -- only needed once a language server is attached
   opts = {
     symbols_in_winbar = { enable = true },
+    -- replaced by lsp/lightbulb.lua (virtual text, merges all clients' answers)
+    lightbulb = { enable = false },
     finder = {
       keys = {
         shuttle = "o",
@@ -12,7 +14,7 @@ local M = {
     },
     implement = {
       enable = true,
-      sign = true,
+      sign = false,
       virtual_text = true,
       priority = 100,
     },
