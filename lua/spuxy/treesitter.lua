@@ -78,17 +78,9 @@ local M = {
         vim.treesitter.get_node()
       end, { desc = "Init selection" })
     end
-
-    -- Replace nvim-treesitter's markdown injection query with a safe version that
-    -- avoids the set-lang-from-info-string! predicate (crashes Neovim 0.11+ on nil
-    -- nodes). Uses explicit @injection.language capture instead.
-    vim.treesitter.query.set("markdown", "injections", [[
-      (fenced_code_block
-        (info_string
-          (language) @injection.language)
-        (code_fence_content) @injection.content
-        (#set! injection.include-children))
-    ]])
+    -- No markdown injection override: the old one (a 0.11 crash workaround)
+    -- dropped the markdown_inline injection, so bold/italic/`code` never
+    -- rendered. nvim-treesitter's current query no longer has the crash.
   end,
 }
 

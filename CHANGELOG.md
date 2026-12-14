@@ -39,6 +39,10 @@ Planned work: [ROADMAP.md](ROADMAP.md).
 - Ansible (`dot.ansible/dev_tools.yaml`) only clones the repo, no more `git pull`.
 
 ### Fixed
+- Markdown bold, italic, `inline code` and links never rendered: a custom
+  markdown injection query in `treesitter.lua` (a Neovim 0.11 crash
+  workaround) dropped the `markdown_inline` injection. The override is gone;
+  nvim-treesitter's current query is safe.
 - Turning diagnostic virtual text back on (`<leader>Tt`) replaced its settings
   with `true`, losing the icons. It now restores the previous settings.
 - `:ToggleLinting` cleared all diagnostics of the buffer, including LSP ones,
